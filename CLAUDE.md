@@ -36,7 +36,7 @@ Hakim Gtat's personal portfolio and project hub. Live at https://applai.kimo-g.w
 
 `public/demos/<slug>/` holds a finished app served as it is. `care-planner` is the demo build with made-up people; the real app's repository stays private. `windows-baseline-checker` is a sample report for a made-up PC, and `cobol-to-java` is the `showcase/` page from its own repository. `payroll-tax-calculator` is a static copy of the Angular page with results worked out in advance by the COBOL program, in $50 steps up to $15,000, because the real page needs its Java service.
 
-`public/social/<slug>.jpg` is the picture shown when a project page is shared. `scripts/social/make.mjs` draws them from the built pages; run it after a project's screens or title change. `src/pages/sitemap.xml.ts` lists live projects by itself.
+`public/social/r2/<slug>.jpg` is the picture shown when a project page is shared. `scripts/social/make.mjs` draws them from the built pages; run it after a project's screens or title change. `src/pages/sitemap.xml.ts` lists live projects by itself.
 
 ## Deploy
 
@@ -54,4 +54,4 @@ Cloudflare keeps serving the old copy of a file in `public/` when its contents c
 ## Still open
 
 - Custom domain: none yet. `site` in `astro.config.mjs` is the workers.dev address; change it there if the address changes.
-- Taken off the site because their code isn't public: Markov prefetcher, LiDAR scanner, network servers, Breezy, image decompressor. Their text is in git history (`d7f28cb`, `src/pages/index.astro`). ApplAi is on the resume; Hakim said not to list it yet.
+- Taken off the site because their code isn't public: Markov prefetcher, LiDAR scanner, network servers, Breezy, image decompressor. Their text is in git history (`d7f28cb`, `src/pages/index.astro`). ApplAi is listed with `privateNote`, because its code and demo aren't public; give it real screens (`shots`) once there are some.

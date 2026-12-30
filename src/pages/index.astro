@@ -6,6 +6,7 @@ import AltLayout from '../alt/AltLayout.astro';
 import Machine from '../alt/Machine.astro';
 import Icon from '../alt/Icon.astro';
 import CopyEmail from '../alt/CopyEmail.astro';
+import ModelStage from '../clay/ModelStage.astro';
 import Shelf from '../clay/Shelf.astro';
 import Showcase from '../clay/Showcase.astro';
 import { lookOf } from '../clay/models';
@@ -174,9 +175,10 @@ const person = JSON.stringify({
               return (
                 <li id={p.id} class="card">
                   {p.data.shots && <Showcase main={p.data.shots.main} phone={p.data.shots.phone} field={field} />}
+                  {!p.data.shots && model && <ModelStage model={model} field={field} />}
                   <div class="card-text">
                     <div class="card-head">
-                      {model && <img src={model} alt="" width="840" height="840" loading="lazy" />}
+                      {model && p.data.shots && <img src={model} alt="" width="840" height="840" loading="lazy" />}
                       <div>
                         <h3 class="card-title">
                           <a href={`/projects/${p.id}/`}>{p.data.title}</a>

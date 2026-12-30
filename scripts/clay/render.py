@@ -10,7 +10,7 @@ SITE = {'tangerine': (0.9, 0.15, 0.04), 'teal': (0.01, 0.34, 0.27), 'grape': (0.
 DRESS = {
     'calendar': ('tangerine', 'grape', 'sun', 'tangerine'), 'lock': ('grape', 'sun', 'pale', 'grape'), 'laptop': ('teal', 'grape', 'sun', 'tangerine'),
     'book': ('tangerine', 'teal', 'sun', 'tangerine'), 'coin': ('sun', 'teal', 'tangerine', 'sun'), 'lens': ('grape', 'teal', 'sun', 'grape'),
-    'letter': ('tangerine', 'teal', 'sun', 'tangerine'), 'spill': ('tangerine', 'teal', 'sun', 'tangerine'),
+    'letter': ('tangerine', 'teal', 'sun', 'tangerine'), 'briefcase': ('teal', 'tangerine', 'sun', 'grape'), 'spill': ('tangerine', 'teal', 'sun', 'tangerine'),
 }
 main, second, accent, detail = DRESS.get(name.split('-')[0], ('tangerine', 'teal', 'sun', 'grape'))
 C = {**SITE, 'red': SITE[main], 'green': SITE[second], 'pink': SITE[accent], 'detail': SITE[detail]}
@@ -155,6 +155,15 @@ if name == 'letter':
     a.append(tube('red', [(-1.2, 0, 1.62), (-.6, 0, 1.15), (0, 0, .72), (.6, 0, 1.15), (1.2, 0, 1.62)], .075, loc=(0, -.13, 0), vox=.016, lump=.014))
     a.append(poly('red', [(x * 1.15, y * 1.15) for x, y in heart], .16, (0, -.1, .7), (R(90), 0, R(-5)), bev=.05, vox=.015, lump=.015))
     place(a, (R(-12), 0, R(-10)), (0, .1, .02))
+if name == 'briefcase':
+    a = [box('red', (2.5, .85, 1.6), (0, 0, .8), r=.2, lump=.045), box('detail', (2.58, .93, .16), (0, 0, 1.02), r=.06, lump=.02)]
+    a.append(tube('green', [(-.45, 0, 1.52), (-.45, 0, 1.9), (-.34, 0, 2.06), (.34, 0, 2.06), (.45, 0, 1.9), (.45, 0, 1.52)], .11))
+    for x in (-.72, .72): a.append(box('pink', (.3, .16, .42), (x, -.47, .98), r=.06, vox=.016, lump=.014))
+    # the job posting sticking out of the top
+    p = [box('pale', (1.0, .12, 1.2), (0, 0, .6), r=.05, vox=.018, lump=.015)]
+    for j, L in enumerate((.3, .12, .24)): p.append(tube('green', [(-.34, -.09, 1.02 - j * .17), (0, -.09, 1.03 - j * .17), (L, -.09, 1.02 - j * .17)], .04, vox=.012, lump=.008))
+    place(p, (R(-4), R(9), 0), (.72, .22, 1.2))
+    place(a + p, (0, 0, R(-17)))
 if name.startswith('coils'):
     # two rolled coils to scale: before and after
     _, A, B = name.split('-'); A, B = float(A), float(B)

@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import AltLayout from '../../alt/AltLayout.astro';
 import Icon from '../../alt/Icon.astro';
+import ModelStage from '../../clay/ModelStage.astro';
 import Shelf from '../../clay/Shelf.astro';
 import Showcase from '../../clay/Showcase.astro';
 import { lookOf } from '../../clay/models';
@@ -35,7 +36,7 @@ const repoUrl = code ? sourceUrl(code.repo, code.commit) : undefined;
 const version = code?.commit === WORKING_TREE ? 'working tree' : code?.commit.slice(0, 7);
 ---
 
-<AltLayout title={data.title} description={data.summary} image={`/social/${project.id}.jpg`} imageAlt={`${data.title}: ${data.summary}`}>
+<AltLayout title={data.title} description={data.summary} image={`/social/r2/${project.id}.jpg`} imageAlt={`${data.title}: ${data.summary}`}>
   <header class="bar">
     <a class="back" href="/#projects"><Icon name="arrow-left" class="back-icon" /> Back to {site.shortName}</a>
     <button type="button" class="theme" aria-label="Switch light or dark theme" data-theme-toggle>
@@ -57,7 +58,7 @@ const version = code?.commit === WORKING_TREE ? 'working tree' : code?.commit.sl
           {code && <a class="btn btn-soft" href={code.repo === SELF_REPO ? site.github : `https://github.com/${code.repo}`}><Icon name="github" /> Code on GitHub</a>}
         </p>
       </div>
-      {model && <img class="head-model" src={model} alt="" width="840" height="840" />}
+      {model && shots && <img class="head-model" src={model} alt="" width="840" height="840" />}
     </header>
 
     {
@@ -66,6 +67,14 @@ const version = code?.commit === WORKING_TREE ? 'working tree' : code?.commit.sl
           <Showcase main={shots.main} phone={shots.phone} field={field} size="full" eager />
           <figcaption>{shots.main.caption}</figcaption>
         </figure>
+      )
+    }
+
+    {
+      !shots && model && (
+        <div class="lead-shot">
+          <ModelStage model={model} field={field} />
+        </div>
       )
     }
 
@@ -92,7 +101,7 @@ const version = code?.commit === WORKING_TREE ? 'working tree' : code?.commit.sl
                 <span class="commit">version <span translate="no">{version}</span></span>
               </>
             ) : (
-              'Private, but the demo is open to everyone'
+              data.privateNote ?? 'Private, but the demo is open to everyone'
             )
           }
         </dd>

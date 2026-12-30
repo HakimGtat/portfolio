@@ -1,7 +1,7 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const small = matchMedia("(max-width: 760px)");
+const small = matchMedia("(max-width: 980px)");
 const choice = (name) => document.querySelector(`input[name="${name}"]:checked`)?.value;
 const interest = (line) => line.slice(92, 107).trim();
 const isAccount = (line) => /^\d{6} /.test(line);
@@ -40,9 +40,9 @@ function listAccounts() {
 }
 
 const REASONS = {
-  double: "It held the amount as an inexact decimal, a hair under the half cent, so it rounded down.",
-  bankers: "It rounded exactly half a cent to the nearest even cent, which was the lower one.",
-  cut: "It dropped the part after the cent instead of rounding it.",
+  double: "Java held the amount as an inexact decimal, a hair under the half cent, so it rounded down.",
+  bankers: "Java rounded exactly half a cent to the nearest even cent, which was the lower one.",
+  cut: "Java dropped the part after the cent instead of rounding it.",
 };
 
 function showNumber(slide) {
@@ -76,7 +76,7 @@ function showNumber(slide) {
   const elsewhere = cobol.some((line, r) => isAccount(line) && interest(line) !== interest(java[r]));
   let words;
   if (!same) words = `COBOL charged ${top} and Java ${bottom}. ${REASONS[mistake]}`;
-  else if (mistake === "shipped") words = `Both charged ${top}. The number is whole.`;
+  else if (mistake === "shipped") words = `Both charged ${top}. Make Java round another way to break it.`;
   else if (elsewhere) words = `Both charged ${top}. This account comes out right, but another one does not.`;
   else words = `Both charged ${top}. This Java has a bug, and nothing tonight shows it. Try a night of half cents.`;
   $("verdict").textContent = words;
