@@ -1,0 +1,31 @@
+---
+// Stands in for a project's screens when there are none to show yet: its clay model on its field of colour.
+interface Props {
+  model: string;
+  field: string;
+}
+const { model, field } = Astro.props;
+---
+
+<div class="stage" style={`--field: var(--field-${field})`}>
+  <img src={model} alt="" width="840" height="840" loading="lazy" />
+</div>
+
+<style>
+  .stage {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9.4;
+    border-radius: 24px;
+    background: var(--field);
+  }
+  img {
+    position: absolute;
+    top: -6%;
+    left: 50%;
+    height: 112%;
+    width: auto;
+    max-width: none;
+    translate: -50% 0;
+  }
+</style>

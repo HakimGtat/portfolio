@@ -13,7 +13,7 @@ const { projects, href, label } = Astro.props;
 ---
 
 <nav class="shelf" aria-label={label}>
-  <ul role="list" style={`--n:${projects.length > 5 ? 3 : projects.length}`}>
+  <ul role="list" style={`--n:${projects.length > 6 ? 4 : projects.length > 5 ? 3 : projects.length}`}>
     {
       projects.map((p) => (
         <li>
@@ -43,6 +43,13 @@ const { projects, href, label } = Astro.props;
   /* Each row is its own shelf: wall behind the model, ledge under it. */
   li {
     background: linear-gradient(var(--shelf-wall) 52%, var(--shelf-ledge) 52%);
+  }
+  /* A short last row: carry the shelf through the empty places. */
+  ul::after {
+    background: linear-gradient(var(--shelf-wall) 52%, var(--shelf-ledge) 52%);
+  }
+  ul:has(li:last-child:nth-child(4n + 3))::after {
+    content: '';
   }
   a {
     display: flex;
@@ -92,10 +99,15 @@ const { projects, href, label } = Astro.props;
     ul {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    /* Five models leave a gap at the end of the second shelf; carry the ledge through it. */
-    ul:has(li:last-child:nth-child(3n + 2))::after {
+    ul:has(li:last-child)::after {
+      content: none;
+    }
+    ul:has(li:last-child:nth-child(3n + 2))::after,
+    ul:has(li:last-child:nth-child(3n + 1))::after {
       content: '';
-      background: linear-gradient(var(--shelf-wall) 52%, var(--shelf-ledge) 52%);
+    }
+    ul:has(li:last-child:nth-child(3n + 1))::after {
+      grid-column: span 2;
     }
   }
   @media (max-width: 520px) {

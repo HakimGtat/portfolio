@@ -40,7 +40,7 @@ Headline: "I automate the boring parts." Work automation from jobs (Thermo Fishe
 ## Evidence on Hand
 
 - Resume projects: C++ Markov prefetcher (−30% average memory access time on MacSim), LiDAR spatial measurement system (MSP432, C), TCP/UDP network servers (Python, sockets), Breezy smart fan (Raspberry Pi, TF Lite; Hakim owned the motor module), SystemVerilog image decompressor.
-- The site lists only projects whose code is public. The resume projects above are not on GitHub, so they are not on the site; do not show their code or invent screenshots of them.
+- The site lists only projects whose code is public. The resume projects above are not on GitHub, so they are not on the site; do not show their code or invent screenshots of them. ApplAi is the exception: Hakim asked for it, and its page says nothing is public yet.
 - Certifications: AZ-900 (earned), AZ-204 (in progress).
 - No testimonials, logos, employers' endorsements or demo videos exist. Do not fabricate any.
 

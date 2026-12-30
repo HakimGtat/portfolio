@@ -70,6 +70,12 @@ fieldset input:focus-visible + span { outline: 3px solid var(--ink); outline-off
 .nights a { display: inline-block; margin-top: 32px; color: inherit; font-size: 1.35rem; font-weight: 800; text-underline-offset: 0.25em; }
 .nights small { display: block; margin-top: 14px; font-size: 1rem; }
 
+/* Narrower than this, the full report would be too small to read. page.js uses the same width. */
+@media (max-width: 980px) {
+  .paper { max-width: 440px; }
+  .paper pre { font-size: calc(100cqw / 24.2); }
+  .folded { display: block; }
+}
 @media (max-width: 760px) {
   :root { --number: 47vw; }
   #number text { font-stretch: 75%; letter-spacing: -1px; }
@@ -80,7 +86,5 @@ fieldset input:focus-visible + span { outline: 3px solid var(--ink); outline-off
   fieldset { padding-left: 0; }
   legend { position: static; padding: 0; }
   .who { display: none; }
-  .paper pre { font-size: calc(100cqw / 24.2); }
-  .folded { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { .half { transition: none; } }

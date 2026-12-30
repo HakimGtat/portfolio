@@ -1,0 +1,21 @@
+---
+title: ApplAi
+summary: An AI job application tracker. It pulls the details out of job postings and answers questions about your applications.
+order: 14
+status: live
+privateNote: Private for now. There's no public code or demo yet.
+role: Personal project. I'm learning how every part of it works, so I can explain what I build.
+stack: [Next.js, TypeScript, Prisma, PostgreSQL]
+results:
+  - Answers each question with the kind of search that suits it
+---
+
+## The problem
+
+Applying for jobs means keeping track of dozens of postings, each written differently. Finding one again, or comparing them, takes longer than it should.
+
+## How it works
+
+- **It reads the posting.** A large language model (LLM) extracts the job details, so nobody has to type them in.
+- **It keeps them in a database.** The details go into PostgreSQL, where they can be sorted and counted.
+- **It answers questions in two ways.** Questions about facts go to an SQL query. Questions about meaning go to a vector search, which finds text that says something similar.
