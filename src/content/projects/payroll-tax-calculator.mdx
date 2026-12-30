@@ -4,7 +4,7 @@ summary: Works out the 2027 deductions on an Ontario salary payment, with an Ang
 order: 13
 status: live
 repo: HakimGtat/payroll-tax-calculator
-commit: bb742a7a925164350f39d8ca6e7b071a750b094c
+commit: 7392a94d002312f23088d418616d32c40012e5db
 role: Personal project. I'm learning how every part of it works, so I can explain what I build.
 stack: [COBOL, Java, Angular, Spring Boot]
 results:
@@ -14,13 +14,15 @@ files:
   - path: backend/src/main/java/ca/hakim/payroll/CobolCalculator.java
   - path: backend/src/main/java/ca/hakim/payroll/PayrollRecord.java
   - path: web/src/app/app.ts
+demoUrl: /demos/payroll-tax-calculator/
+demoLabel: Try it with a pay
 shots:
   main:
     src: /projects/payroll-tax-calculator/main.webp
-    caption: "A made-up $2,500 pay as an engraved strip, cut to scale into take-home pay and each deduction."
+    caption: "A made-up $2,500 pay as ten workday windows. The blinds are down for the hours that pay the deductions."
   detail:
     src: /projects/payroll-tax-calculator/detail.webp
-    caption: "How the tax on a $9,000 monthly pay is worked out, from one pay to a year and back."
+    caption: "A $9,000 monthly pay, with each deduction in dollars and in working time."
   phone:
     src: /projects/payroll-tax-calculator/phone.webp
     caption: "The same calculator on a phone."
@@ -32,7 +34,7 @@ Every pay in Ontario has CPP, EI, federal tax and Ontario tax taken off, and eac
 
 ## How it works
 
-- **An Angular page** takes the pay details and shows the result as a pay statement.
+- **An Angular page** takes the pay details and shows the result as workday windows, with the blinds down for the hours that pay deductions.
 - **A Java service** checks the input, passes it to the COBOL program as one fixed-width line of text and reads one line back.
 - **A COBOL program** does all the tax math, with the 2027 rates kept in one file.
 
