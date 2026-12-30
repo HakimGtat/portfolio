@@ -4,7 +4,9 @@ import { join } from 'node:path';
 import { getCollection } from 'astro:content';
 import AltLayout from '../alt/AltLayout.astro';
 import SiteHeader from '../alt/SiteHeader.astro';
-import Machine from '../alt/Machine.astro';
+import Press from '../punch/Press.astro';
+import PunchText from '../punch/PunchText.astro';
+import { stillLearning } from '../punch/film';
 import CopyEmail from '../alt/CopyEmail.astro';
 import { loadExcerpt, loadPeek } from '../lib/excerpt';
 import { site } from '../data/site';
@@ -35,7 +37,6 @@ const jobs = [
     role: 'Reliability Engineer Intern',
     org: 'Thermo Fisher Scientific',
     when: 'Mississauga, 2022 to 2023',
-    colour: 'teal',
     wins: [
       { figure: '80%', text: 'faster company-wide KPI reporting, from SQL on the IBM Maximo asset database and a Power BI pipeline.' },
       { figure: '20%', text: 'less unplanned downtime. I automated recurring data pulls with Python and showed management the failure patterns, and they changed the schedules.' },
@@ -47,7 +48,6 @@ const jobs = [
     role: 'Warehouse Supervisor',
     org: 'Pepsi',
     when: 'Ottawa, 2025 to 2026',
-    colour: 'tangerine',
     wins: [
       { figure: '40%', text: 'less processing time for orders, deliveries and invoicing, after I helped roll out SAP and Microsoft Azure at my site.' },
       { figure: '~100', text: 'people supervised, with a daily scrum to keep weekly shipping quotas on track.' },
@@ -60,112 +60,125 @@ const hasResume = existsSync(join(process.cwd(), 'public', site.resumePath));
 ---
 
 <AltLayout>
-  <div class="hero" data-top-field>
+  <div class="hero film" data-top-field>
     <SiteHeader />
-    <div class="wrap intro">
-      <h1>I automate the boring&nbsp;parts.</h1>
+    <div class="wrap">
+      <h1><PunchText live lines={['I automate the', 'boring parts.']} narrow={['I automate', 'the boring', 'parts.']} /></h1>
       <div class="pitch">
         <p>
           I'm Hakim, a computer engineer in Ottawa. I build tools that clean up data, sort out tasks and run
           hardware, so people can get on with the interesting work.
         </p>
         <p class="actions">
-          <a class="btn btn-primary" href={`mailto:${site.email}`}>Email me</a>
+          <a class="btn btn-hot" href={`mailto:${site.email}`}>Email me</a>
           {hasResume && <a class="btn btn-line" href={site.resumePath} download>Download resume</a>}
         </p>
       </div>
     </div>
-    <Machine />
+  </div>
+  <div class="metal blank">
+    <div class="wrap"><Press /></div>
   </div>
 
   <main id="main">
-    <section id="work" class="wrap section" aria-labelledby="work-title">
-      <h2 id="work-title" class="title">Where I've done it for&nbsp;real</h2>
-      {
-        jobs.map((j) => (
-          <article id={j.id} class={`job c-${j.colour}`}>
-            <header>
-              <h3>{j.org}</h3>
-              <p>{j.role}</p>
-              <p class="when">{j.when}</p>
-            </header>
-            <div class="wins">
+    <section id="work" class="metal work" aria-labelledby="work-title">
+      <div class="wrap">
+        <h2 id="work-title" class="title">Where I've done it for&nbsp;real</h2>
+        {
+          jobs.map((j) => (
+            <article id={j.id} class="job">
+              <header>
+                <h3>{j.org}</h3>
+                <p>{j.role}</p>
+                <p class="when">{j.when}</p>
+                <p class="also">{j.also}</p>
+              </header>
               {j.wins.map((w) => (
-                <p class="win">
-                  <strong>{w.figure}</strong>
-                  <span>{w.text}</span>
-                </p>
+                <div class="win">
+                  <p class="figure"><PunchText lines={[w.figure]} /></p>
+                  <p>{w.text}</p>
+                </div>
               ))}
-              <p class="also">{j.also}</p>
-            </div>
+            </article>
+          ))
+        }
+        <div class="earlier">
+          <article id="career-pryor">
+            <h3>Pryor Metals</h3>
+            <p>
+              CNC Machine Operator in Ottawa, 2022. I read engineering drawings and tolerances to keep a turret
+              punch press in spec. That press is why this page is punched out of a sheet.
+            </p>
           </article>
-        ))
-      }
-      <div class="earlier">
-        <article id="career-mcmaster">
-          <h3>McMaster University</h3>
-          <p>B.Eng. in Computer Engineering, December 2024. Embedded systems, computer architecture, networking and hardware design.</p>
-        </article>
-        <article id="career-pryor">
-          <h3>Pryor Metals</h3>
-          <p>CNC Machine Operator in Ottawa, 2022. I read engineering drawings and tolerances to keep a turret punch press in spec.</p>
-        </article>
+          <article id="career-mcmaster">
+            <h3>McMaster University</h3>
+            <p>B.Eng. in Computer Engineering, December 2024. Embedded systems, computer architecture, networking and hardware design.</p>
+          </article>
+        </div>
       </div>
     </section>
 
     {
       lead && (
-        <section id="projects" class="projects" aria-labelledby="projects-title">
-          <div class="wrap">
+        <section id="projects" class="nest" aria-labelledby="projects-title">
+          <div class="nest-head">
             <h2 id="projects-title" class="title">Projects you can open&nbsp;up</h2>
-            <p class="lede">Try the demo, or open a project to see its real code and how it works.</p>
-
-            <article class:list={['lead', { plain: !leadImage }]}>
-              <div class="lead-text">
-                <h3>{lead.data.title}</h3>
-                <p>{lead.data.summary}</p>
-                <p class="stack">{lead.data.stack.join(', ')}</p>
-                <p class="lead-actions">
-                  {lead.data.demoUrl && <a class="btn btn-sun" href={lead.data.demoUrl}>Try the demo</a>}
-                  <a class="btn btn-line" href={`/projects/${lead.id}/`}>How it works</a>
-                </p>
+            <p>
+              Try the demo, or open a project to see its real code and how it works. Blue film is still on the ones
+              I'm learning from.
+            </p>
+          </div>
+          <div class="parts">
+            <article class:list={['part', 'lead', { learning: stillLearning(lead.data.role) }]}>
+              <div class="face metal">
+                <div class="text">
+                  <h3>{lead.data.title}</h3>
+                  <p>{lead.data.summary}</p>
+                  <p class="stack">{lead.data.stack.join(', ')}</p>
+                  <p class="actions">
+                    {lead.data.demoUrl && <a class="btn btn-hot" href={lead.data.demoUrl}>Try the demo</a>}
+                    <a class="btn btn-line" href={`/projects/${lead.id}/`}>How it works</a>
+                  </p>
+                </div>
+                {leadImage && <img src={leadImage} alt={lead.data.demo?.caption ?? ''} width="1600" height="1000" loading="lazy" />}
               </div>
-              {leadImage && <img src={leadImage} alt={lead.data.demo?.caption ?? ''} width="1600" height="1000" loading="lazy" />}
             </article>
 
-            {cards.length > 0 && (
-              <ul class="others" role="list">
-                {cards.map((p) => (
-                  <li>
-                    {p.image && <img src={p.image} alt="" loading="lazy" />}
-                    {p.peek && <div class="peek excerpt" aria-hidden="true" set:html={p.peek} />}
+            {cards.map((p) => (
+              <article class="part small">
+                <div class:list={['face', stillLearning(p.data.role) ? 'film' : 'metal']}>
+                  <div class="text">
                     <h3>
                       <a href={`/projects/${p.id}/`}>{p.data.title}</a>
                     </h3>
                     <p>{p.data.summary}</p>
                     <p class="stack">{p.data.stack.join(', ')}</p>
-                  </li>
-                ))}
-              </ul>
-            )}
+                  </div>
+                  {p.image && <div class="window"><img src={p.image} alt="" loading="lazy" /></div>}
+                  {p.peek && <div class="window peek excerpt" aria-hidden="true" set:html={p.peek} />}
+                </div>
+              </article>
+            ))}
 
             {walk?.excerpt && (
-              <article class="lead walk">
-                <div class="lead-text">
-                  <h3>{walk.p.data.title}</h3>
-                  <p>{walk.p.data.summary}</p>
-                  <p class="stack">{walk.p.data.stack.join(', ')}</p>
-                  <p class="lead-actions">
-                    <a class="btn btn-sun" href={`/projects/${walk.p.id}/`}>Read the walkthrough</a>
-                  </p>
+              <article class="part walk">
+                <div class="face metal">
+                  <div class="text">
+                    <h3>{walk.p.data.title}</h3>
+                    <p>{walk.p.data.summary}</p>
+                    <p class="stack">{walk.p.data.stack.join(', ')}</p>
+                    <p class="actions">
+                      <a class="btn btn-hot" href={`/projects/${walk.p.id}/`}>Read the walkthrough</a>
+                    </p>
+                  </div>
+                  <figure class="excerpt">
+                    <div class="code" tabindex="0" role="region" aria-label={`Code from ${walk.excerpt.file}`} set:html={walk.excerpt.html} />
+                    <figcaption>
+                      <h4>{walk.excerpt.title}</h4>
+                      <Fragment set:html={walk.excerpt.noteHtml} />
+                    </figcaption>
+                  </figure>
                 </div>
-                <figure class="excerpt">
-                  <div class="code" tabindex="0" role="region" aria-label={`Code from ${walk.excerpt.file}`} set:html={walk.excerpt.html} />
-                  <figcaption>
-                    <h4>{walk.excerpt.title}</h4>
-                    <Fragment set:html={walk.excerpt.noteHtml} />
-                  </figcaption>
-                </figure>
               </article>
             )}
           </div>
@@ -173,362 +186,392 @@ const hasResume = existsSync(join(process.cwd(), 'public', site.resumePath));
       )
     }
 
-    <section id="about" class="wrap section about" aria-labelledby="about-title">
-      <h2 id="about-title" class="title">I can't leave a repetitive job&nbsp;alone</h2>
-      <div class="about-text">
-        <p>
-          I've worked on a plant floor, in a warehouse and in code. If something is done by hand every week, I
-          want to script it, dashboard it or build a machine for it.
-        </p>
-        <p>
-          That's taken me from Python scripts that pull maintenance data to Power BI reports managers actually
-          use. I'm happy to start close to the ground and learn fast.
-        </p>
+    <section id="about" class="metal about" aria-labelledby="about-title">
+      <div class="wrap">
+        <h2 id="about-title" class="title">I can't leave a repetitive job&nbsp;alone</h2>
+        <div class="about-text">
+          <p>
+            I've worked on a plant floor, in a warehouse and in code. If something is done by hand every week, I
+            want to script it, dashboard it or build a machine for it.
+          </p>
+          <p>
+            That's taken me from Python scripts that pull maintenance data to Power BI reports managers actually
+            use. I'm happy to start close to the ground and learn fast.
+          </p>
+        </div>
+        <dl>
+          <div>
+            <dt>Looking for</dt>
+            <dd>Data analysis, IT support, automation, and embedded or systems roles</dd>
+          </div>
+          <div>
+            <dt>Certified</dt>
+            <dd>Azure Fundamentals (AZ-900)</dd>
+          </div>
+          <div>
+            <dt>Studying for</dt>
+            <dd>Azure Developer Associate (AZ-204)</dd>
+          </div>
+        </dl>
       </div>
-      <dl>
-        <div>
-          <dt>Looking for</dt>
-          <dd>Data analysis, IT support, automation, and embedded or systems roles</dd>
-        </div>
-        <div>
-          <dt>Certified</dt>
-          <dd>Azure Fundamentals (AZ-900)</dd>
-        </div>
-        <div>
-          <dt>Studying for</dt>
-          <dd>Azure Developer Associate (AZ-204)</dd>
-        </div>
-      </dl>
     </section>
   </main>
 
-  <footer id="contact" class="contact">
+  <footer id="contact" class="film contact">
     <div class="wrap">
-      <h2>Got a boring job for&nbsp;me?</h2>
-      <p>Email is the fastest way to reach me. I usually reply within a day.</p>
-      <CopyEmail large />
-      <ul role="list">
-        <li><a href={site.linkedin}>LinkedIn</a></li>
-        <li><a href={site.github}>GitHub</a></li>
-        {hasResume && <li><a href={site.resumePath} download>Resume (PDF)</a></li>}
-      </ul>
+      <h2><PunchText lines={['Got a boring', 'job for me?']} /></h2>
+      <div>
+        <p>Email is the fastest way to reach me. I usually reply within a day.</p>
+        <CopyEmail large />
+        <ul role="list">
+          <li><a href={site.linkedin}>LinkedIn</a></li>
+          <li><a href={site.github}>GitHub</a></li>
+          {hasResume && <li><a href={site.resumePath} download>Resume (PDF)</a></li>}
+        </ul>
+      </div>
     </div>
   </footer>
 </AltLayout>
 
 <style>
-  /* ---------- Hero: headline over the production line ---------- */
-  .hero {
-    display: flex;
-    flex-direction: column;
-    min-height: min(100svh, 980px);
-    background: var(--hero);
-    color: var(--hero-ink);
-  }
-  .intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr);
-    align-items: end;
-    gap: 24px clamp(32px, 5vw, 80px);
-    margin-block: auto;
-    padding-block: clamp(20px, 4vh, 56px) clamp(24px, 4vh, 48px);
-  }
-  h1 {
-    font-size: clamp(3rem, 8.3vw, 7.6rem);
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    line-height: 0.92;
-  }
-  .pitch {
-    font-size: clamp(1.05rem, 1.35vw, 1.2rem);
-    color: var(--hero-ink-2);
-  }
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 20px;
-  }
-  .hero .btn-primary {
-    background: var(--hero-ink);
-    color: var(--hero);
-  }
-  .btn-line {
-    color: inherit;
-    box-shadow: inset 0 0 0 2px currentColor;
-  }
-
-  .section {
-    padding-block: clamp(80px, 12vw, 160px);
-  }
-  .section,
-  .projects,
-  .job,
-  .earlier article {
-    scroll-margin-top: 16px;
+    margin-top: 22px;
   }
   .title {
-    max-width: 15ch;
-    font-size: clamp(2.3rem, 5.4vw, 4.6rem);
+    max-width: 16ch;
+    font-size: clamp(2.6rem, 6vw, 5.4rem);
     font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 0.98;
+    line-height: 0.95;
+  }
+  section,
+  .job {
+    scroll-margin-top: 12px;
   }
 
-  /* ---------- Work: the numbers do the talking ---------- */
+  /* ---------- Hero ---------- */
+  .hero {
+    padding-bottom: clamp(32px, 4vw, 56px);
+  }
+  h1 {
+    margin-top: clamp(12px, 2.4vw, 32px);
+  }
+  .pitch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 8px 48px;
+    margin-top: clamp(24px, 3vw, 44px);
+    font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+    line-height: 1.45;
+  }
+  .pitch > p:first-child {
+    max-width: 40rem;
+  }
+  .blank {
+    padding-block: clamp(36px, 4.5vw, 64px);
+  }
+
+  /* ---------- Work: every figure is a cut-out, every job ends at a bend line ---------- */
+  .work {
+    padding-block: clamp(40px, 6vw, 88px) clamp(56px, 7vw, 104px);
+  }
   .job {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: 24px clamp(24px, 5vw, 80px);
-    margin-top: clamp(48px, 7vw, 96px);
+    grid-template-columns: minmax(0, 3fr) repeat(2, minmax(0, 4fr));
+    gap: 28px clamp(28px, 4vw, 64px);
+    margin-top: clamp(36px, 5vw, 72px);
+    padding-top: clamp(28px, 3.4vw, 48px);
+    border-top: 2px dashed var(--ink-3);
   }
-  .job.c-teal {
-    --c: var(--teal-ink);
-  }
-  .job.c-tangerine {
-    --c: var(--tangerine-ink);
-  }
-  .job h3 {
-    font-size: clamp(1.5rem, 2.2vw, 2rem);
+  .job h3,
+  .earlier h3 {
+    font-size: clamp(1.7rem, 2.4vw, 2.2rem);
+    font-weight: 800;
   }
   .job header p {
-    margin-top: 6px;
-    font-weight: 600;
+    font-weight: 700;
   }
-  .job header .when {
-    margin-top: 0;
+  .job header .when,
+  .job header .also {
     font-weight: 400;
     color: var(--ink-2);
   }
+  .job header .also {
+    margin-top: 16px;
+  }
+  .figure {
+    margin-bottom: 18px;
+  }
+  .figure :global(.punched) {
+    width: auto;
+    max-width: 100%;
+    height: clamp(120px, 15.5vw, 226px);
+  }
   .win {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 8px 32px;
-    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
-  }
-  .win + .win {
-    margin-top: 20px;
-  }
-  .win strong {
-    font-family: var(--display);
-    font-size: clamp(5.5rem, 13vw, 11.5rem);
-    font-weight: 800;
-    letter-spacing: -0.06em;
-    line-height: 0.84;
-    color: var(--c);
-  }
-  .also {
-    margin-top: 28px;
-    max-width: 38rem;
-    color: var(--ink-2);
+    font-size: 1.15rem;
+    line-height: 1.5;
   }
   .earlier {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: clamp(56px, 8vw, 112px);
-  }
-  .earlier article {
-    padding: clamp(22px, 2.6vw, 34px);
-    border-radius: 20px;
-    background: var(--grape-soft);
-  }
-  .earlier article + article {
-    background: var(--tint);
-  }
-  .earlier h3 {
-    font-size: 1.35rem;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 32px clamp(28px, 4vw, 64px);
+    margin-top: clamp(40px, 5vw, 72px);
+    padding-top: clamp(28px, 3.4vw, 48px);
+    border-top: 2px dashed var(--ink-3);
   }
   .earlier p {
     margin-top: 8px;
-    max-width: 30rem;
-    color: var(--ink-2);
+    max-width: 38rem;
   }
-  article:target {
-    outline: 3px solid var(--grape);
-    outline-offset: 12px;
-    border-radius: 12px;
+  article:target h3 {
+    text-decoration: underline;
+    text-decoration-color: var(--hot);
   }
 
-  /* ---------- Projects ---------- */
-  .projects {
-    padding-block: clamp(72px, 10vw, 136px);
-    background: var(--panel);
-    color: var(--panel-ink);
+  /* ---------- Projects: parts nested on the sheet, held by small tabs until you touch them ---------- */
+  .nest {
+    --gap: 12px;
+    padding: clamp(56px, 7vw, 104px) var(--gap) var(--gap);
+    background: var(--bed);
+    color: #fff;
   }
-  .lede {
-    max-width: 36rem;
-    margin-top: 20px;
-    font-size: clamp(1.1rem, 1.5vw, 1.25rem);
-    color: var(--panel-ink-2);
+  .nest-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px 48px;
+    width: min(100% - 2 * (var(--gutter) - var(--gap)), 1400px);
+    margin: 0 auto clamp(36px, 4vw, 60px);
   }
-  .projects .stack {
-    margin-top: 14px;
-    font-size: 15px;
-    color: var(--panel-ink-2);
+  .nest-head p {
+    max-width: 31rem;
+    font-size: 1.2rem;
+    line-height: 1.45;
+    color: #d5dde1;
   }
-  .projects :focus-visible {
-    outline-color: var(--sun);
-  }
-  .lead {
+  .parts {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+  .part {
+    position: relative;
+    grid-column: span 12;
+  }
+  .small:nth-of-type(2),
+  .small:nth-of-type(5) {
+    grid-column: span 5;
+  }
+  .small:nth-of-type(3),
+  .small:nth-of-type(4) {
+    grid-column: span 7;
+  }
+  .part::before,
+  .part::after {
+    content: '';
+    position: absolute;
+    top: calc(-1 * var(--gap));
+    width: 9px;
+    height: calc(var(--gap) + 2px);
+    background: var(--wall);
+    transition: opacity 0.1s;
+  }
+  .part::before {
+    left: 18%;
+  }
+  .part::after {
+    right: 18%;
+  }
+  .face {
+    --n: clamp(26px, 3.2vw, 48px);
+    height: 100%;
+    padding: clamp(28px, 3.4vw, 52px);
+    transition: transform 0.22s var(--ease);
+  }
+  .lead .face,
+  .walk .face {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
     align-items: center;
-    gap: 36px clamp(32px, 5vw, 72px);
-    margin-top: clamp(44px, 6vw, 80px);
+    gap: 36px clamp(28px, 4vw, 64px);
   }
-  .lead.plain {
-    grid-template-columns: minmax(0, 40rem);
+  /* Each blank has its own corners: chamfers, notches and relief cuts. */
+  .lead .face {
+    clip-path: polygon(var(--n) 0, 100% 0, 100% calc(100% - var(--n)), calc(100% - var(--n)) calc(100% - var(--n)), calc(100% - var(--n)) 100%, 0 100%, 0 var(--n));
   }
-  .lead h3 {
-    font-size: clamp(1.8rem, 3vw, 2.6rem);
+  .small:nth-of-type(2) .face {
+    clip-path: polygon(0 0, calc(100% - var(--n)) 0, calc(100% - var(--n)) var(--n), 100% var(--n), 100% 100%, 0 100%);
   }
-  .lead h3 + p {
-    margin-top: 14px;
-    font-size: 1.1rem;
+  .small:nth-of-type(3) .face {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, var(--n) 100%, 0 calc(100% - var(--n)));
   }
-  .lead > img {
+  .small:nth-of-type(4) .face {
+    clip-path: polygon(0 0, calc(100% - var(--n)) 0, 100% var(--n), 100% 100%, 0 100%);
+  }
+  .small:nth-of-type(5) .face {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, var(--n) 100%, var(--n) calc(100% - var(--n)), 0 calc(100% - var(--n)));
+  }
+  .walk .face {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .small .face {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    padding-bottom: calc(var(--n) + 8px);
+  }
+  .small:nth-of-type(5) .face {
+    padding-left: calc(var(--n) + 16px);
+  }
+  .part h3 {
+    font-size: clamp(2.1rem, 3.6vw, 3.4rem);
+    font-weight: 800;
+    line-height: 0.98;
+  }
+  .part h3 + p {
+    max-width: 34rem;
+    margin-top: 12px;
+    font-size: 1.15rem;
+    line-height: 1.45;
+  }
+  .part .stack {
+    margin-top: 12px;
+    color: var(--ink-2);
+  }
+  .part h3 a {
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+  /* The whole blank opens the project. */
+  .small h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .small h3 a:focus-visible {
+    outline: 0;
+  }
+  .small:focus-within .face {
+    box-shadow: inset 0 0 0 5px #fff;
+  }
+  .lead img,
+  .window {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 18px;
+    border-radius: 3px;
   }
-  .lead-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 26px;
-  }
-  .walk {
-    margin-top: clamp(72px, 9vw, 128px);
-  }
-  .btn-sun {
-    background: var(--sun);
-    color: #2a2140;
-  }
-  .excerpt {
-    margin: 0;
-  }
-  .code {
-    overflow-x: auto;
-    padding: 20px 20px 44px 8px;
-    border-radius: 18px;
+  .window {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
     background: var(--surface);
-    color: var(--ink);
   }
-  figcaption {
-    position: relative;
-    width: min(88%, 480px);
-    margin: -28px 0 0 auto;
-    padding: 20px 22px;
-    border-radius: 18px 4px 18px 18px;
-    background: var(--sun);
-    color: #2a2140;
-    font-size: 15.5px;
-    line-height: 1.5;
-  }
-  figcaption h4 {
-    margin: 0 0 6px;
-    font-family: var(--display);
-    font-size: 1.1rem;
-    line-height: 1.2;
-  }
-  figcaption :global(code) {
-    background: rgba(42, 33, 64, 0.12);
-  }
-  .others {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 56px clamp(24px, 4vw, 56px);
-    margin: clamp(64px, 8vw, 112px) 0 0;
-    padding: 0;
-  }
-  .others img,
-  .peek {
+  .window img {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 10;
-    margin-bottom: 20px;
-    border-radius: 14px;
-  }
-  .peek {
-    overflow: hidden;
-    padding: 18px 0 0 4px;
-    background: var(--surface);
-    color: var(--ink);
-  }
-  .others img {
+    height: 100%;
     object-fit: cover;
     object-position: top left;
   }
-  .others h3 {
-    font-size: 1.6rem;
+  .peek {
+    padding: 16px 0 0 4px;
   }
-  .others h3 + p {
-    margin-top: 8px;
-    max-width: 34rem;
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .small:hover .face {
+      transform: translate(3px, -5px) rotate(-0.7deg);
+    }
+    .small:nth-of-type(odd):hover .face {
+      transform: translate(-3px, -5px) rotate(0.5deg);
+    }
+    .small:hover::before,
+    .small:hover::after {
+      opacity: 0;
+    }
   }
-  .others a {
-    text-decoration-thickness: 2px;
-    text-decoration-color: var(--sun);
+  .excerpt {
+    margin: 0;
+    min-width: 0;
+  }
+  .code {
+    overflow-x: auto;
+    padding: 18px 18px 18px 6px;
+    border-radius: 3px;
+    background: var(--surface);
+  }
+  figcaption {
+    max-width: 38rem;
+    margin-top: 18px;
+    line-height: 1.5;
+  }
+  figcaption h4 {
+    margin: 0 0 4px;
+    font-family: var(--display);
+    font-size: 1.4rem;
+    line-height: 1.2;
   }
 
   /* ---------- About ---------- */
   .about {
+    padding-block: clamp(64px, 8vw, 120px);
+  }
+  .about .wrap {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: 40px clamp(32px, 6vw, 96px);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 36px clamp(28px, 4vw, 64px);
   }
   .about-text {
     display: grid;
     gap: 16px;
     align-content: start;
-    font-size: clamp(1.1rem, 1.5vw, 1.25rem);
+    font-size: 1.2rem;
+    line-height: 1.5;
   }
   dl {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: 1.6fr 1fr 1fr;
+    grid-template-columns: 2fr 1fr 1fr;
     gap: 24px clamp(24px, 4vw, 56px);
-    margin: 24px 0 0;
+    margin: 12px 0 0;
+    padding-top: 28px;
+    border-top: 2px dashed var(--ink-3);
   }
   dt {
     color: var(--ink-2);
   }
   dd {
-    margin-top: 2px;
+    margin: 2px 0 0;
     font-family: var(--display);
-    font-size: 1.25rem;
+    font-size: 1.6rem;
     font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 1.3;
+    line-height: 1.15;
   }
 
   /* ---------- Contact ---------- */
   .contact {
-    padding-block: clamp(72px, 11vw, 150px) 40px;
-    background: var(--close);
-    color: var(--close-ink);
+    padding-block: clamp(56px, 7vw, 104px) 40px;
   }
-  .contact h2 {
-    max-width: 11ch;
-    font-size: clamp(3rem, 9vw, 8rem);
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    line-height: 0.92;
+  .contact .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+    align-items: end;
+    gap: 40px clamp(28px, 4vw, 64px);
   }
-  .contact .wrap > p {
-    margin: 28px 0 14px;
-    font-size: 1.15rem;
+  .contact .wrap p {
+    margin-bottom: 14px;
+    font-size: 1.2rem;
   }
   .contact ul {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 28px;
     list-style: none;
-    margin: clamp(48px, 7vw, 88px) 0 0;
+    margin: 24px 0 0;
     padding: 0;
     font-weight: 700;
   }
@@ -537,43 +580,28 @@ const hasResume = existsSync(join(process.cwd(), 'public', site.resumePath));
     place-items: center;
     min-height: 44px;
   }
-  .contact :focus-visible {
-    outline-color: currentColor;
-  }
 
   @media (max-width: 900px) {
-    .intro,
     .job,
-    .lead,
-    .about {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    .earlier,
+    .lead .face,
+    .walk .face,
+    .about .wrap,
+    .contact .wrap,
     dl {
       grid-template-columns: minmax(0, 1fr);
     }
+    .part.small {
+      grid-column: span 12;
+    }
   }
   @media (max-width: 720px) {
-    .hero {
-      min-height: 0;
+    .figure :global(.punched) {
+      height: 150px;
     }
-    .intro {
-      padding-block: 16px 28px;
-    }
-    .win {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .win + .win {
-      margin-top: 32px;
-    }
-    .win strong {
-      font-size: 6.5rem;
-    }
-    .earlier,
-    .others {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    figcaption {
-      width: 94%;
+    .code {
+      max-height: 320px;
+      overflow: auto;
     }
   }
 </style>

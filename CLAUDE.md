@@ -11,7 +11,7 @@ Hakim Gtat's personal portfolio and project hub. Live at https://applai.kimo-g.w
 
 ## Layout
 
-- `src/pages/index.astro`, `src/pages/projects/[slug].astro`, `src/pages/404.astro`: the live design. Full-width colour fields, with the machine's production line under the headline. Components in `src/alt/` (`Machine.astro`, `SiteHeader.astro`, `CopyEmail.astro`, `AltLayout.astro`, `alt.css`, `Icon.astro`). Fonts are self-hosted through `@fontsource-variable`.
+- `src/pages/index.astro`, `src/pages/projects/[slug].astro`, `src/pages/404.astro`: the design on this branch: a punched sheet of metal, after Hakim's time on a CNC turret punch press. `src/punch/` has the punched letters (`letters.ts`, `PunchText.astro`), the hero's punch job (`Press.astro`) and the rule for which projects keep their blue film (`film.ts`). Shared parts are in `src/alt/` (`SiteHeader.astro`, `CopyEmail.astro`, `AltLayout.astro`, `alt.css`, `Icon.astro`). Fonts are self-hosted through `@fontsource-variable`.
 - `src/pages/notebook/`: the original "engineering notebook" design, kept as a backup and marked noindex. Uses `src/layouts/BaseLayout.astro`, `src/components/`, `src/styles/global.css`. Don't delete it.
 - Branch `backup-notebook`: older layout with the notebook at `/` and the current design at `/alt`.
 - `src/content/projects/*.mdx`: one hand-written file per project (role, stack, results, key files, pinned `repo` + `commit`).
@@ -27,7 +27,7 @@ Hakim Gtat's personal portfolio and project hub. Live at https://applai.kimo-g.w
 - Never invent facts: results and numbers come only from Hakim's resume or what he says. Label demo data as sample data. `career-ops` is someone else's open-source project; never present it as his.
 - Walkthrough line ranges point at a pinned commit. When code shown in a walkthrough changes, bump the project's `commit`, update the explanation's `commit` and ranges (or re-run `npm run explain`), and have Hakim re-review.
 - Ask before every commit and before every push. Pushing to `main` deploys the live site.
-- Keep the warm direction for the live design (Bricolage Grotesque + Figtree, sun/plum/teal fields with tangerine and grape, real dark mode). Bounce easing and Geist are user-approved; their detector ignores are in `.impeccable/config.json`.
+- On this branch the look comes from the material: bare metal, blue protective film, dark holes in light theme and lit holes in dark theme, one orange for actions, Sofia Sans. Bounce easing and Geist are user-approved; their detector ignores are in `.impeccable/config.json`.
 - Design work uses the project skills in `.claude/skills/` (impeccable, design-taste-frontend, web-design-guidelines). Critique snapshots are in `.impeccable/critique/`.
 
 ## Demos
