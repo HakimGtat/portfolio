@@ -2,9 +2,8 @@
 title: Device inventory
 summary: A web app that lists a team's computers and shows which ones need attention, and why.
 order: 11
-status: draft
+status: live
 repo: HakimGtat/device-inventory-app
-# Not on GitHub yet. Set status to live once this commit is public.
 commit: 1ea40d89437679123c8b31e5943e49205b2c3d69
 role: Personal learning project. Claude wrote the first version, and I'm studying how it works.
 stack: [Java, Angular, PowerShell, SQL, Spring Boot]
@@ -31,4 +30,4 @@ An IT team needs to know which computers are out of date, nearly full or failing
 - **A Java service** stores the report and applies the rules, such as "Windows updates have ended" or "no report for 30 days".
 - **An Angular page** lists every device with its problems, and lets you search and filter.
 
-It also imports results from the Windows baseline checker, so the two projects work together. The app runs on one computer only, because its pages have no login yet.
+It also imports results from the Windows baseline checker, so the two projects work together. The app runs on one computer only, because its pages have no login yet. The PowerShell script hasn't been run on a real Windows PC yet.
