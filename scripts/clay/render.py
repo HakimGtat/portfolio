@@ -153,12 +153,6 @@ if name.startswith('coils'):
         random.seed(seed); n = 14
         return tube(col, [(-4.5 + L * 5 * i / n, y + random.uniform(-.035, .035), .25 + random.uniform(-.01, .01)) for i in range(n + 1)], .25, lump=.05, vox=.03)
     coil('pale', A, .45, 3); coil('red', B, -.45, 8); cam = dict(z=.3, w=10.4)
-if name == 'crowd':
-    random.seed(11)
-    for i in range(100):
-        c, r = i % 20, i // 20
-        ball(['green', 'pale', 'pink'][random.randrange(3)] if i else 'red', .19, (-4.4 + c * .463 + random.uniform(-.04, .04), 1.0 - r * .5 + random.uniform(-.04, .04), .17), (1, 1, random.uniform(.85, 1.05)), vox=.03, lump=.03)
-    cam = dict(z=.3, w=10.4)
 
 # table that only catches the shadow
 bpy.ops.mesh.primitive_plane_add(size=60); pl = bpy.context.object; pl.is_shadow_catcher = True
