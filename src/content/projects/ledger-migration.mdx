@@ -4,7 +4,7 @@ summary: A nightly COBOL batch program for customer accounts, rewritten in Java 
 order: 12
 status: live
 repo: HakimGtat/cobol-to-java-ledger
-commit: f621b16f0ed381dc80295d169100d9f79afdd8de
+commit: 86d9ec2f653b98e4ad55cbc5821cbf44767720c6
 role: Personal project. I'm learning how every part of it works, so I can explain what I build.
 stack: [COBOL, Java, Maven, JUnit]
 results:
@@ -15,17 +15,17 @@ files:
   - path: java/src/main/java/ledger/ZonedDecimal.java
   - path: java/src/test/java/ledger/GoldenMasterTest.java
 demoUrl: /demos/ledger-migration/
-demoLabel: Compare the two printouts
+demoLabel: Try to break the number
 shots:
   main:
     src: /projects/ledger-migration/main.webp
-    caption: "The COBOL printout in blue and the Java one in red. Slide them together, and where they agree the ink turns black."
+    caption: "The top half of every number was printed by COBOL and the bottom half by Java. If the rewrite is wrong by a cent, the number breaks."
   detail:
     src: /projects/ledger-migration/detail.webp
-    caption: "What goes wrong if Java rounds with inexact decimals: one account comes out a cent short."
+    caption: "The full report with that rounding mistake left in. One account is a cent short, and the totals are off with it."
   phone:
     src: /projects/ledger-migration/phone.webp
-    caption: "The comparison on a phone."
+    caption: "The split number on a phone."
 ---
 
 ## The problem

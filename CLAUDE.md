@@ -34,7 +34,7 @@ Hakim Gtat's personal portfolio and project hub. Live at https://applai.kimo-g.w
 
 ## Demos
 
-`public/demos/<slug>/` holds a finished app served as it is. `care-planner` is the demo build with made-up people; the real app's repository stays private. `windows-baseline-checker` is a sample report for a made-up PC, and `ledger-migration` is the `showcase/` page from its own repository.
+`public/demos/<slug>/` holds a finished app served as it is. `care-planner` is the demo build with made-up people; the real app's repository stays private. `windows-baseline-checker` is a sample report for a made-up PC, and `ledger-migration` is the `showcase/` page from its own repository. `payroll-tax-calculator` is a static copy of the Angular page with results worked out in advance by the COBOL program, in $50 steps up to $15,000, because the real page needs its Java service.
 
 ## Deploy
 
