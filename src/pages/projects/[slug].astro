@@ -35,14 +35,14 @@ const repoUrl = code ? sourceUrl(code.repo, code.commit) : undefined;
 const version = code?.commit === WORKING_TREE ? 'working tree' : code?.commit.slice(0, 7);
 ---
 
-<AltLayout title={data.title} description={data.summary}>
-  <div class="bar">
+<AltLayout title={data.title} description={data.summary} image={`/social/${project.id}.jpg`} imageAlt={`${data.title}: ${data.summary}`}>
+  <header class="bar">
     <a class="back" href="/#projects"><Icon name="arrow-left" class="back-icon" /> Back to {site.shortName}</a>
     <button type="button" class="theme" aria-label="Switch light or dark theme" data-theme-toggle>
       <Icon name="sun" class="sun" />
       <Icon name="moon" class="moon" />
     </button>
-  </div>
+  </header>
 
   <main id="main" class="project">
     <header class="head">

@@ -1,6 +1,6 @@
 ---
 title: This portfolio
-summary: The site you're on. A static portfolio whose "Explain this" walkthroughs are pinned to exact commits and checked at build time.
+summary: The site you're on. It has clay models drawn by code, demos you can try, and source code that always matches the version on GitHub.
 order: 20
 repo: HakimGtat/portfolio
 # Code is read from this commit on GitHub. Bump it (and re-run npm run explain) to update.
@@ -8,7 +8,7 @@ commit: 605b5e3b54a9630d168333d9f2a14068cb8e4a4d
 role: Personal project covering the design, front end, build pipeline and explanation tooling.
 stack: [TypeScript, Astro, React, Shiki, Cloudflare]
 results:
-  - Walkthrough line ranges verified on every build
+  - The home page and every project page pass an automated accessibility check, in light and dark
 files:
   - path: src/components/explorer/ProjectExplorer.tsx
     label: ProjectExplorer.tsx
@@ -18,19 +18,19 @@ files:
     label: validate.ts
 shots:
   main:
-    src: /projects/portfolio-site/main.webp
+    src: /projects/portfolio-site/main-2.webp
     caption: "The home page, with a clay machine that turns messy data into a tidy result."
   detail:
-    src: /projects/portfolio-site/detail.webp
+    src: /projects/portfolio-site/detail-2.webp
     caption: "Every project has its own clay model. Click one and it takes you there."
   phone:
-    src: /projects/portfolio-site/phone.webp
+    src: /projects/portfolio-site/phone-2.webp
     caption: "The home page on a phone."
 ---
 
 ## The problem
 
-Most portfolios show a list of repos and hope someone clicks through. The people reading them often don't have time to read raw source, and some of them aren't programmers at all. I wanted every project to come with a guide: the real code on one side, and a plain-English note on the other that points at the exact lines it's talking about.
+Most portfolios show a list of repos and hope someone clicks through. The people reading them often don't have time to read raw source, and some of them aren't programmers at all. I wanted every project to come with a guide: the real code on one side, and a plain-English note on the other that points at the exact lines it's talking about. This page has the first one, at the bottom.
 
 The catch is that code changes. If a note says "lines 40–60 do the prediction" and I later refactor that file, the note is now quietly wrong, on a page meant to impress people.
 
@@ -39,4 +39,5 @@ The catch is that code changes. If a note says "lines 40–60 do the prediction"
 - **Pinned source.** Each project names a specific commit. The site fetches the files at that commit when it builds, so what you see never drifts from what the notes describe.
 - **A build-time check.** Before a page is generated, every walkthrough step is checked against the real file. If a line range doesn't exist, or the notes were written for a different commit, the build fails instead of shipping something wrong.
 - **Nothing goes live unread.** Each walkthrough has to be marked as reviewed. If one isn't, the production build stops.
-- **A static site.** Pages are plain HTML. Only the code viewer loads JavaScript, and only when you scroll to it.
+- **Clay made by code.** Python scripts model and light every clay piece in Blender, so a new project can get a matching one.
+- **A static site.** Pages are plain HTML, with a little JavaScript for the clay machine and the code viewer.
