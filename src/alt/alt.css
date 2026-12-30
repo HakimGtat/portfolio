@@ -1,44 +1,29 @@
-/* Version three: a punched sheet. Hakim ran a CNC turret punch press, so the site is one sheet of metal
-   with parts nested on it. Light theme: shop light from above, holes show the dark table. Dark theme:
-   the lights are off and the holes are lit from underneath. Blue protective film stays on the projects
-   Hakim is still learning from. Sofia Sans for text, its condensed cut for headings. */
-@import '@fontsource-variable/sofia-sans/index.css';
-@import '@fontsource-variable/sofia-sans-condensed/index.css';
+/* Version four: a table of clay models. Each project is a small object made by hand and photographed on
+   the same mint table, and the resume figures are rolled lengths of clay cut to scale. Three clays: tomato,
+   white and bottle green, plus a little pink. Young Serif for headings, Atkinson Hyperlegible for text. */
+@import '@fontsource/young-serif/400.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next/index.css';
 @import '@fontsource-variable/jetbrains-mono/index.css';
 
 :root {
-  --ground: #cdd4d8;
-  --surface: #eef1f2;
-  --tint: #dde3e6;
-  --ink: #10181d;
-  --ink-2: #2f3c44;
-  --ink-3: #4d5b64;
-  --line: #a9b4ba;
+  --ground: #b4dcc9;
+  --table: #9fcdb8;
+  --surface: #eaf6ef;
+  --tint: #cfe9dc;
+  --ink: #0f2a20;
+  --ink-2: #23463a;
+  --ink-3: #3f6054;
+  --line: #86b8a1;
+  --red: #d33a1e;
+  --red-hover: #b92e14;
+  --red-ink: #a32710;
+  --deep: #123a2c;
 
-  /* Sheet, film and holes. */
-  --metal: #cdd4d8;
-  --metal-ink: #10181d;
-  --metal-ink-2: #2f3c44;
-  --grain: rgba(255, 255, 255, 0.16);
-  --film: #1c57d1;
-  --film-ink: #ffffff;
-  --film-ink-2: #dfe9ff;
-  --bed: #0b1114;
-  --rim: #f4f7f8;
-  --wall: #8d999f;
-  --hole: #0b1114;
-  --slug: #aab4b9;
-  --hot: #ff6420;
-  --hot-ink: #a93200;
-  --mark: #1c57d1;
-
-  --display: 'Sofia Sans Condensed Variable', 'Arial Narrow', sans-serif;
-  --sans: 'Sofia Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Young Serif', Georgia, serif;
+  --sans: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Menlo, monospace;
-  --spring: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --squash: cubic-bezier(0.3, 1.6, 0.5, 1);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow-sm: none;
-  --shadow-md: none;
 
   /* Tokens the shared code explorer reads. */
   --paper: var(--ground);
@@ -46,90 +31,55 @@
   --ink-soft: var(--ink-2);
   --ink-faint: var(--ink-3);
   --rule: var(--line);
-  --purple: var(--mark);
+  --purple: var(--red-ink);
   --purple-soft: var(--tint);
-  --note-ink: var(--mark);
-  --highlight: color-mix(in srgb, var(--hot) 12%, var(--surface));
-  --highlight-edge: var(--hot);
+  --note-ink: var(--red-ink);
+  --highlight: color-mix(in srgb, var(--red) 14%, var(--surface));
+  --highlight-edge: var(--red);
+  --teal: var(--ink-2);
+  --teal-soft: var(--tint);
   --code-bg: var(--surface);
   --shadow: none;
   --font-sans: var(--sans);
   --font-mono: var(--mono);
   --font-hand: var(--sans);
-  --radius: 3px;
-  --gutter: clamp(18px, 3.4vw, 56px);
+  --radius: 14px;
+  --gutter: clamp(20px, 5vw, 80px);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --ground: #20282d;
-    --surface: #2b353b;
-    --tint: #303b42;
-    --ink: #edf2f4;
-    --ink-2: #c3ced4;
-    --ink-3: #9dabb3;
-    --line: #46535b;
-    --metal: #20282d;
-    --metal-ink: #edf2f4;
-    --metal-ink-2: #c3ced4;
-    --grain: rgba(255, 255, 255, 0.022);
-    --film: #15388a;
-    --film-ink: #ffffff;
-    --film-ink-2: #cddbfb;
-    --bed: #06090b;
-    --rim: #5c6a72;
-    --wall: #e08a2e;
-    --hole: #ffe2ae;
-    --slug: #55626a;
-    --hot: #ff7a3d;
-    --hot-ink: #ffa679;
-    --mark: #86aaff;
+    --ground: #0f2119;
+    --table: #162d23;
+    --surface: #1b362b;
+    --tint: #234236;
+    --ink: #e9f6ef;
+    --ink-2: #bcd6c9;
+    --ink-3: #93b3a4;
+    --line: #35594a;
+    --red: #d8432a;
+    --red-hover: #e85a3d;
+    --red-ink: #ff9a83;
+    --deep: #0a1711;
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --ground: #20282d;
-  --surface: #2b353b;
-  --tint: #303b42;
-  --ink: #edf2f4;
-  --ink-2: #c3ced4;
-  --ink-3: #9dabb3;
-  --line: #46535b;
-  --metal: #20282d;
-  --metal-ink: #edf2f4;
-  --metal-ink-2: #c3ced4;
-  --grain: rgba(255, 255, 255, 0.022);
-  --film: #15388a;
-  --film-ink: #ffffff;
-  --film-ink-2: #cddbfb;
-  --bed: #06090b;
-  --rim: #5c6a72;
-  --wall: #e08a2e;
-  --hole: #ffe2ae;
-  --slug: #55626a;
-  --hot: #ff7a3d;
-  --hot-ink: #ffa679;
-  --mark: #86aaff;
+  --ground: #0f2119;
+  --table: #162d23;
+  --surface: #1b362b;
+  --tint: #234236;
+  --ink: #e9f6ef;
+  --ink-2: #bcd6c9;
+  --ink-3: #93b3a4;
+  --line: #35594a;
+  --red: #d8432a;
+  --red-hover: #e85a3d;
+  --red-ink: #ff9a83;
+  --deep: #0a1711;
   color-scheme: dark;
-}
-
-/* Brushed metal, and the film over it. */
-.metal {
-  background: repeating-linear-gradient(90deg, var(--grain) 0 1px, transparent 1px 3px, var(--grain) 3px 4px, transparent 4px 9px) var(--metal);
-  color: var(--metal-ink);
-}
-
-.film {
-  --ink: var(--film-ink);
-  --ink-2: var(--film-ink-2);
-  background: var(--film);
-  color: var(--film-ink);
-}
-
-.film :focus-visible {
-  outline-color: #fff;
 }
 
 /* ---------- Base ---------- */
@@ -156,8 +106,8 @@ body {
 }
 
 ::selection {
-  background: var(--hot);
-  color: #10181d;
+  background: var(--red);
+  color: #fff;
 }
 
 h1,
@@ -165,9 +115,9 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--display);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
@@ -199,9 +149,9 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--mark);
+  outline: 3px solid var(--red-ink);
   outline-offset: 3px;
-  border-radius: 3px;
+  border-radius: 12px;
 }
 
 code {
@@ -228,7 +178,7 @@ svg {
   background: var(--ink);
   color: var(--ground);
   padding: 8px 12px;
-  border-radius: 3px;
+  border-radius: 12px;
 }
 
 .icon {
@@ -237,37 +187,38 @@ svg {
   flex-shrink: 0;
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- Buttons, pressed a little out of true like everything else on the table ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 48px;
-  padding: 0 20px;
+  min-height: 50px;
+  padding: 0 24px;
   border: 0;
-  border-radius: 3px;
+  border-radius: 22px 26px 21px 27px / 26px 22px 27px 23px;
   font: inherit;
   font-size: 17px;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.12s var(--ease), background-color 0.15s;
+  transition: transform 0.35s var(--squash), background-color 0.15s;
 }
 
 .btn:active {
-  transform: translateY(3px);
+  transform: scale(1.05, 0.86);
+  transition-duration: 0.07s;
 }
 
-.btn-hot,
+.btn-red,
 .btn-primary {
-  background: var(--hot);
-  color: #10181d;
+  background: var(--red);
+  color: #fff;
 }
 
-.btn-hot:hover,
+.btn-red:hover,
 .btn-primary:hover {
-  background: color-mix(in srgb, var(--hot) 82%, #fff);
+  background: var(--red-hover);
 }
 
 .btn-line {
@@ -277,12 +228,12 @@ svg {
 }
 
 .btn-line:hover {
-  background: color-mix(in srgb, currentColor 14%, transparent);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
 /* Shared page width. */
 .wrap {
-  width: min(100% - 2 * var(--gutter), 1400px);
+  width: min(100% - 2 * var(--gutter), 1240px);
   margin-inline: auto;
 }
 
@@ -314,11 +265,11 @@ svg {
 .btn-soft {
   background: var(--surface);
   color: var(--ink);
-  box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .btn .icon {
-  transition: transform 0.35s var(--spring);
+  transition: transform 0.35s var(--squash);
 }
 
 .btn:hover .icon-nudge {
@@ -327,7 +278,7 @@ svg {
 
 /* ---------- Glossary ---------- */
 .gloss {
-  text-decoration: underline dotted var(--mark);
+  text-decoration: underline dotted var(--red-ink);
   text-underline-offset: 3px;
   cursor: help;
   position: relative;
@@ -347,7 +298,7 @@ svg {
   font-size: 13px;
   font-weight: 400;
   line-height: 1.45;
-  border-radius: 3px;
+  border-radius: 12px;
   z-index: 50;
   pointer-events: none;
 }
@@ -373,36 +324,36 @@ svg {
 /* ---------- Shared explorer, in this system ---------- */
 .alt .explorer {
   border: 0;
-  border-radius: 3px;
+  border-radius: 18px;
   overflow: hidden;
 }
 
 .alt .explain-toggle {
-  border-radius: 3px;
+  border-radius: 12px;
   border: 0;
   background: var(--ink);
   color: var(--ground);
   font-family: var(--sans);
   font-size: 14px;
   font-weight: 600;
-  transition: transform 0.35s var(--spring);
+  transition: transform 0.35s var(--squash);
 }
 
 .alt .explain-toggle:hover,
 .alt .explorer.is-open .explain-toggle {
-  background: var(--hot);
-  color: #10181d;
+  background: var(--red);
+  color: #fff;
   transform: translateY(-1px);
 }
 
 .alt .file-tab {
   font-family: var(--mono);
   font-size: 12.5px;
-  border-radius: 3px;
+  border-radius: 12px;
 }
 
 .alt .file-tab[aria-selected='true'] {
-  color: var(--mark);
+  color: var(--red-ink);
   background: var(--tint);
 }
 
@@ -414,14 +365,14 @@ svg {
 
 .alt .step-num {
   border-radius: 50%;
-  border-color: var(--mark);
+  border-color: var(--red-ink);
   font-family: var(--display);
   font-size: 13px;
 }
 
 .alt .note {
   border-left: 0;
-  border-radius: 3px;
+  border-radius: 12px;
   background: var(--tint);
   margin-left: 3rem;
 }

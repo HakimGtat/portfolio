@@ -6,7 +6,7 @@ import Demo from '../../components/Demo.astro';
 import ProjectExplorer from '../../components/explorer/ProjectExplorer.tsx';
 import { loadProjectView } from '../../lib/project';
 import { sourceUrl, SELF_REPO, WORKING_TREE } from '../../lib/source';
-import { stillLearning } from '../../punch/film';
+import { modelFor } from '../../clay/models';
 import { site } from '../../data/site';
 
 export async function getStaticPaths() {
@@ -23,18 +23,22 @@ const { Content } = await render(project);
 const view = await loadProjectView(project);
 const code = data.repo && data.commit ? { repo: data.repo, commit: data.commit } : null;
 const repoUrl = code ? sourceUrl(code.repo, code.commit) : undefined;
-// Film stays on the projects Hakim is still learning from, here and on the home page.
-const learning = stillLearning(data.role);
+const model = modelFor(project.id);
 const version = code?.commit === WORKING_TREE ? 'working tree' : code?.commit.slice(0, 7);
 ---
 
 <AltLayout title={data.title} description={data.summary}>
-  <div class:list={['top', learning ? 'film' : 'metal']} data-top-field>
+  <div class="top" data-top-field>
     <SiteHeader />
     <header class="wrap intro">
-      <h1>{data.title}</h1>
-      <p class="summary">{data.summary}</p>
-      {data.demoUrl && <a class="btn btn-hot try" href={data.demoUrl}>Try the demo</a>}
+      <div class="lead">
+        <div>
+          <h1>{data.title}</h1>
+          <p class="summary">{data.summary}</p>
+          {data.demoUrl && <a class="btn btn-red try" href={data.demoUrl}>Try the demo</a>}
+        </div>
+        {model && <img src={model} alt="" width="840" height="840" />}
+      </div>
       <dl>
         <div>
           <dt>My role</dt>
@@ -113,18 +117,31 @@ const version = code?.commit === WORKING_TREE ? 'working tree' : code?.commit.sl
 </AltLayout>
 
 <style>
+  .top {
+    background: var(--table);
+  }
   .try {
     margin-top: 28px;
   }
   .intro {
-    padding-block: clamp(40px, 7vw, 96px) clamp(36px, 5vw, 64px);
+    padding-block: 8px clamp(36px, 4vw, 56px);
+  }
+  .lead {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 0 clamp(24px, 5vw, 80px);
+  }
+  .lead img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
   h1 {
-    max-width: 14ch;
-    font-size: clamp(3.2rem, 9vw, 8.4rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 0.92;
+    max-width: 12ch;
+    font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
   }
   .summary {
     max-width: 40rem;
@@ -136,7 +153,7 @@ const version = code?.commit === WORKING_TREE ? 'working tree' : code?.commit.sl
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 24px clamp(24px, 3vw, 48px);
-    margin: clamp(36px, 5vw, 64px) 0 0;
+    margin: 8px 0 0;
   }
   dt {
     color: var(--ink-2);
@@ -166,10 +183,9 @@ const version = code?.commit === WORKING_TREE ? 'working tree' : code?.commit.sl
     width: 100%;
     max-height: 640px;
     border: 0;
-    border-radius: 3px;
+    border-radius: 16px 20px 15px 21px;
     object-fit: cover;
     object-position: top;
-    box-shadow: var(--shadow-md);
   }
   .demo-wrap :global(figcaption) {
     margin-top: 12px;
@@ -192,7 +208,6 @@ const version = code?.commit === WORKING_TREE ? 'working tree' : code?.commit.sl
   .prose :global(h2) {
     margin: 48px 0 14px;
     font-size: clamp(1.7rem, 2.6vw, 2.2rem);
-    font-weight: 800;
     color: var(--ink);
   }
   .prose :global(h2:first-child) {
@@ -209,14 +224,15 @@ const version = code?.commit === WORKING_TREE ? 'working tree' : code?.commit.sl
     margin-bottom: 10px;
   }
   .prose :global(li::marker) {
-    color: var(--hot-ink);
+    color: var(--red);
   }
   .prose :global(strong) {
     color: var(--ink);
   }
   .overview {
     padding: clamp(24px, 3vw, 36px);
-    border-left: 1px dashed var(--ink-3);
+    border-radius: 22px;
+    background: var(--tint);
     color: var(--ink);
   }
   .overview h2 {
@@ -228,22 +244,21 @@ const version = code?.commit === WORKING_TREE ? 'working tree' : code?.commit.sl
   }
   .code {
     padding-block: clamp(56px, 8vw, 104px);
-    background: var(--bed);
+    background: var(--deep);
   }
   .code h2 {
-    font-size: clamp(2.1rem, 4.6vw, 3.8rem);
-    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.2rem);
     letter-spacing: -0.02em;
-    color: #fff;
+    color: #f1faf5;
   }
   .code-note {
     margin: 12px 0 32px;
     font-size: 1.15rem;
-    color: #c3ced4;
+    color: #c4ddd0;
   }
   .draft {
     margin-top: 12px;
-    color: var(--hot);
+    color: #ffb3a1;
   }
   .foot {
     display: flex;
@@ -252,6 +267,14 @@ const version = code?.commit === WORKING_TREE ? 'working tree' : code?.commit.sl
     padding-block: 48px 64px;
   }
   @media (max-width: 860px) {
+    .lead {
+      grid-template-columns: minmax(0, 1fr);
+      padding-top: 24px;
+    }
+    .lead img {
+      width: min(80%, 340px);
+      margin-inline: auto;
+    }
     .body {
       grid-template-columns: minmax(0, 1fr);
     }
