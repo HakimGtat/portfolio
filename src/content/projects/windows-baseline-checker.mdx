@@ -4,7 +4,7 @@ summary: A PowerShell tool that checks a Windows PC against 12 federal security 
 order: 10
 status: live
 repo: HakimGtat/windows-baseline-checker
-commit: 871b437ece362a25b927decb387129b3cf5b949f
+commit: 4d8bb632f91d7426e13fe822f1afe91d68137365
 role: Personal project. I'm learning how every part of it works, so I can explain what I build. I've run it on my own PC.
 stack: [PowerShell, Windows security, Pester]
 results:
@@ -13,17 +13,17 @@ files:
   - path: BaselineChecker.psm1
   - path: Invoke-BaselineCheck.ps1
   - path: tests/BaselineChecker.Tests.ps1
-demoUrl: /demos/windows-baseline-checker/
+demoUrl: /demos/windows-baseline-report/
 demoLabel: Open a sample report
 shots:
   main:
-    src: /projects/windows-baseline-checker/main.webp
-    caption: "Each block is one security check on a made-up PC. Failed checks stick out in red, and an empty slot means \"couldn't tell\"."
+    src: /projects/windows-baseline-checker/main-2.webp
+    caption: "Each chip on the board is one security check on a made-up PC. Red ones failed, and a dark one with a question mark couldn't be read."
   detail:
-    src: /projects/windows-baseline-checker/detail.webp
+    src: /projects/windows-baseline-checker/detail-2.webp
     caption: "Failed checks come first, each with what was found and how to fix it."
   phone:
-    src: /projects/windows-baseline-checker/phone.webp
+    src: /projects/windows-baseline-checker/phone-2.webp
     caption: "The same report on a phone."
 ---
 

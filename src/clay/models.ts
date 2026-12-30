@@ -6,6 +6,7 @@ const looks: Record<string, { model: string; field: Field }> = {
   'device-inventory': { model: 'laptop', field: 'teal' },
   'ledger-migration': { model: 'book', field: 'sun' },
   'payroll-tax-calculator': { model: 'coin', field: 'teal' },
+  applai: { model: 'briefcase', field: 'tangerine' },
   'portfolio-site': { model: 'lens', field: 'grape' },
 };
 export const lookOf = (id: string) => ({

@@ -6,6 +6,7 @@
 <title>COBOL to Java ledger</title>
 <meta name="description" content="A nightly COBOL ledger program rewritten in Java. The top half of every number is COBOL's, the bottom half is Java's.">
 <meta name="theme-color" content="#a9cdea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Cpath fill='%23a9cdea' d='M0 0h2v1H0z'/%3E%3Cpath fill='%23f3a497' d='M0 1h2v1H0z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script src="data.js" defer></script>
 <script src="page.js" defer></script>
@@ -23,7 +24,7 @@
     <div class="wrap seam">
       <svg id="number" role="img" preserveAspectRatio="xMinYMid meet">
         <defs>
-          <clipPath id="upper"><rect x="-20" y="-60" width="500" height="60"/></clipPath>
+          <clipPath id="upper"><rect x="-20" y="-60" width="500" height="60.4"/></clipPath>
           <clipPath id="lower"><rect x="-20" y="0" width="500" height="60"/></clipPath>
         </defs>
         <g class="half cobol"><g clip-path="url(#upper)"><text id="cobol-number"></text></g></g>
@@ -62,7 +63,7 @@
         <pre id="report-cobol" role="region" aria-label="Report printed by the COBOL program"></pre>
         <pre id="report-java" role="region" aria-label="Report printed by the Java program"></pre>
       </div>
-      <p class="folded">On a small screen, only the name, interest and closing columns are shown.</p>
+      <p class="folded">On a narrow screen, only the name, interest and closing columns are shown.</p>
     </div>
   </section>
 

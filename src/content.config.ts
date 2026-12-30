@@ -28,6 +28,8 @@ const projects = defineCollection({
     // A running version visitors can use, such as /demos/<slug>/.
     demoUrl: z.string().optional(),
     demoLabel: z.string().default('Try the demo'),
+    // For a project with nothing public to open yet: says so on its page, in place of a source link.
+    privateNote: z.string().optional(),
     // The project's own screens, never a picture of code. main and detail are 1440x900 windows, phone is 390x844.
     shots: z.object({ main: shot, detail: shot.optional(), phone: shot.optional() }).optional(),
     demo: z
@@ -39,8 +41,8 @@ const projects = defineCollection({
       })
       .optional(),
     })
-    .refine((p) => Boolean(p.demoUrl) || Boolean(p.repo && p.commit && p.files.length), {
-      message: 'Give visitors something to open: a demoUrl, or repo + commit + files.',
+    .refine((p) => Boolean(p.privateNote) || Boolean(p.demoUrl) || Boolean(p.repo && p.commit && p.files.length), {
+      message: 'Give visitors something to open: a demoUrl, or repo + commit + files. If nothing is public yet, say so in privateNote.',
     }),
 });
 
