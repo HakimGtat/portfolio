@@ -12,7 +12,7 @@ Recruiters and hiring managers across a broad range (confirmed 2026-11-03): IT s
 
 ## Product Purpose
 
-Personal portfolio and long-term hub for Abdelhakim Gtat (Hakim), Computer Engineer (B.Eng., McMaster, Dec. 2024), Ottawa. Linked to GitHub (`HakimGtat`). Success: a reviewer understands what Hakim built, how it works, and what his part was, then reaches out by email.
+Personal portfolio and long-term hub for Abdelhakim Gtat (Hakim), computer engineering graduate (B.Eng., McMaster, Dec. 2024), Ottawa. "Engineer" alone is a restricted title in Ontario without a PEO licence, so the site says "computer engineering graduate". Linked to GitHub (`HakimGtat`). Success: a reviewer understands what Hakim built, how it works, and what his part was, then reaches out by email.
 
 ## Positioning
 
@@ -26,7 +26,7 @@ Headline: "I automate the boring parts." Work automation from jobs (Thermo Fishe
 
 ## Capabilities and Constraints
 
-- Astro static site, React only for the code explorer island; Cloudflare Pages hosting (planned).
+- Astro static site, React only for the code explorer island; hosted on Cloudflare Workers.
 - Project content: one MDX file per project (`src/content/projects/`), one reviewed JSON explanation per project (`src/content/explanations/`).
 - The live design is at `/`. The original engineering-notebook design is kept as a backup at `/notebook`.
 - Undecided: custom domain name.

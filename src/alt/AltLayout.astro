@@ -5,8 +5,16 @@ import { site } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  /** Picture shown when the page is shared, 1200 by 630. */
+  image?: string;
+  imageAlt?: string;
 }
-const { title, description = site.description } = Astro.props;
+const {
+  title,
+  description = site.description,
+  image = '/social.png',
+  imageAlt = `${site.name}: I automate the boring parts, beside a clay machine`,
+} = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : `${site.name}: I automate the boring parts`;
 ---
 
@@ -20,13 +28,18 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name}: I automate
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
-    <meta property="og:image" content={new URL('/social.png', Astro.site)} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content={site.name} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta name="theme-color" content="#fffaf6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#17142a" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <slot name="head" />
     <script is:inline>
       try {
         const t = localStorage.getItem('theme');
