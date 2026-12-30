@@ -30,6 +30,7 @@ export interface ProjectView {
 const LANGS: Record<string, string> = {
   ts: 'ts', tsx: 'tsx', js: 'js', mjs: 'js', jsx: 'jsx', astro: 'astro', css: 'css', json: 'json',
   c: 'c', h: 'c', cpp: 'cpp', cc: 'cpp', hpp: 'cpp', py: 'python', sv: 'systemverilog',
+  ps1: 'powershell', psm1: 'powershell', java: 'java', cbl: 'cobol', cpy: 'cobol', sql: 'sql', html: 'html',
   v: 'verilog', md: 'md', mdx: 'mdx', sh: 'bash', yml: 'yaml', yaml: 'yaml',
 };
 

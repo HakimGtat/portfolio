@@ -16,7 +16,6 @@ import { site } from '../data/site';
       <a class="btn primary" href="#projects">See the projects</a>
       <a class="btn" href={site.github}>GitHub ↗</a>
     </div>
-    <p class="scan-note hand" aria-hidden="true">↖ scanned in, like my LiDAR project</p>
   </div>
 </section>
 
@@ -303,21 +302,6 @@ import { site } from '../data/site';
     border-color: var(--teal);
     color: var(--paper);
   }
-  .scan-note {
-    position: absolute;
-    right: var(--gutter);
-    bottom: 18px;
-    margin: 0;
-    font-size: 1.2rem;
-    opacity: 0;
-    transition: opacity 0.8s 0.3s;
-  }
-  .is-revealed .scan-note {
-    opacity: 0.85;
-  }
   @media (max-width: 760px) {
-    .scan-note {
-      display: none;
-    }
   }
 </style>

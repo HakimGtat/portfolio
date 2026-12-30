@@ -1,0 +1,111 @@
+---
+// Name, section links and the theme switch. Sits on whatever colour field is at the top of the page.
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const links = [
+  { href: '/#work', label: 'Work' },
+  { href: '/#projects', label: 'Projects' },
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+
+<header class="wrap head">
+  <a class="name" href="/">{site.name}</a>
+  <nav aria-label="Main">
+    <ul role="list">
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+  <button type="button" class="theme" data-theme-toggle aria-label="Switch light or dark theme">
+    <Icon name="sun" class="sun" />
+    <Icon name="moon" class="moon" />
+  </button>
+</header>
+
+<style>
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 18px;
+    color: var(--hero-ink);
+  }
+  .name {
+    margin-right: auto;
+    font-family: var(--display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  nav a:hover,
+  .name:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .theme {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.35s var(--spring);
+  }
+  .theme:hover {
+    transform: rotate(-18deg) scale(1.1);
+  }
+  .theme :global(.icon) {
+    width: 21px;
+    height: 21px;
+  }
+  .theme :global(.moon) {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .theme :global(.sun) {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .theme :global(.moon) {
+    display: block;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .theme :global(.sun) {
+      display: none;
+    }
+    :global(:root:not([data-theme='light'])) .theme :global(.moon) {
+      display: block;
+    }
+  }
+  @media (max-width: 720px) {
+    .head {
+      flex-wrap: wrap;
+      padding-block: 12px 0;
+    }
+    nav {
+      order: 3;
+      width: 100%;
+    }
+    nav a {
+      padding: 0 18px 0 0;
+    }
+  }
+</style>
