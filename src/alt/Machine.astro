@@ -187,6 +187,7 @@ const jobs = {
       status.textContent = '';
       real.hidden = true;
       bot.classList.remove('is-done');
+      card.classList.remove('is-done-card');
       runLabel.textContent = 'Run';
       state = 'idle';
     }
@@ -263,6 +264,7 @@ const jobs = {
       }
       bot.classList.remove('is-running');
       bot.classList.add('is-done');
+      card.classList.add('is-done-card');
       status.textContent = jobs[job].status;
       realText.textContent = jobs[job].real.text;
       real.href = jobs[job].real.href;
@@ -295,7 +297,8 @@ const jobs = {
     border-radius: 32px;
     background: var(--surface);
     box-shadow: var(--shadow-md), inset 0 0 0 1px var(--line);
-    overflow: hidden;
+    /* clip, not hidden: a hidden box can still be scrolled by scrollIntoView, which pushed the heading out. */
+    overflow: clip;
     /* The stage lays itself out by the card's own width, not the screen's. */
     container-type: inline-size;
   }
@@ -645,8 +648,10 @@ const jobs = {
     align-items: center;
     justify-content: space-between;
     gap: 10px 20px;
-    min-height: 104px;
     align-content: flex-start;
+  }
+  /* Takes no room until there is a result, so the idle card ends where its trays end. */
+  .is-done-card .after {
     margin-top: 16px;
   }
   .status {
@@ -695,33 +700,56 @@ const jobs = {
     }
   }
 
-  /* Card narrower than ~760px (most laptops in the split layout): machine on top, trays below. */
+  /* Card narrower than ~760px (most laptops in the split layout): the machine stands over its messy pile,
+     with the tidy tray beside both. */
   @container (max-width: 760px) {
     .stage {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-      grid-template-areas: 'bot bot' 'in out';
-      gap: 12px;
-      margin-top: 18px;
+      grid-template-areas: 'bot out' 'in out';
+      grid-template-rows: auto 1fr;
+      gap: 4px 14px;
+      margin-top: 16px;
     }
     .bot {
-      width: 250px;
-      margin-block: -14px;
+      width: min(100%, 215px);
+      margin-block: -12px -4px;
       justify-self: center;
     }
     .tray {
-      min-height: 250px;
+      min-height: 0;
+    }
+    .out {
+      display: grid;
+    }
+    .tray-out {
+      display: grid;
+      grid-template-rows: auto 1fr;
     }
   }
 
-  /* Phone-width card: everything in one column, so each tray gets the full width. */
+  /* Phone-width card: machine beside its messy pile, the tidy tray below at full width. */
   @container (max-width: 460px) {
     .stage {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'bot' 'in' 'out';
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+      grid-template-areas: 'bot in' 'out out';
+      grid-template-rows: auto auto;
       gap: 10px;
     }
     .bot {
-      width: 200px;
+      width: 100%;
+      margin: 0;
+    }
+    /* Run shares a row with the last job instead of taking one of its own. */
+    .mc-controls {
+      justify-content: flex-start;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .jobs {
+      display: contents;
+    }
+    .run {
+      margin-left: auto;
     }
     .tray {
       min-height: 0;
