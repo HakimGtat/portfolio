@@ -22,17 +22,19 @@ type Colour = 'grape' | 'teal' | 'tangerine' | 'sun';
 const career = [
   {
     id: 'career-pepsi',
-    when: '2025 – 2026',
+    when: 'Jun 2025 – Jul 2026',
     role: 'Inventory Planner',
     org: 'Pepsi',
     place: 'Ottawa',
     colour: 'tangerine' as Colour,
     bars: [
-      { of: 'Processing time', after: '0.6', figure: '40%', text: 'less processing time for orders, deliveries and invoicing, after I helped roll out SAP and Microsoft Azure at my site.' },
+      { of: 'Processing time', after: '0.6', figure: '40%', text: 'less processing time for orders, deliveries and invoicing, from the SAP and Microsoft Azure migration I supported at my site.' },
       { of: 'Picking efficiency', after: '1.2', figure: '20%', text: 'better picking efficiency, and less breakage, after I reorganized how products were sequenced.' },
     ],
     points: [
-      'Built Excel and Power BI dashboards for productivity, breakage and on-time shipping that management reported from.',
+      'Trained with the SAP and Azure rollout team, so team leads and floor staff had someone to come to for help.',
+      'Helped coworkers with SAP errors and other computer and software problems during the switch from the old system.',
+      'Built Excel and Power BI dashboards that showed leadership productivity, breakage and on-time shipping.',
     ],
     tags: ['SAP', 'Azure', 'Power BI', 'Excel'],
   },
@@ -49,7 +51,7 @@ const career = [
   },
   {
     id: 'career-thermo',
-    when: '2022 – 2023',
+    when: 'Sep 2022 – Sep 2023',
     role: 'Reliability Engineer Intern',
     org: 'Thermo Fisher Scientific',
     place: 'Mississauga',
@@ -59,13 +61,15 @@ const career = [
       { of: 'Unplanned downtime', after: '0.8', figure: '20%', text: 'less unplanned downtime. I automated recurring data pulls with Python and showed management the failure patterns, and they changed the schedules.' },
     ],
     points: [
+      'Helped coworkers fix wrong entries in IBM Maximo, so fewer work orders got lost.',
       'Led root cause investigations on equipment failures at a GMP-regulated plant.',
+      'Helped coworkers write VBA for their Excel workbooks.',
     ],
-    tags: ['Python', 'SQL', 'Power BI', 'IBM Maximo'],
+    tags: ['Python', 'SQL', 'Power BI', 'IBM Maximo', 'Excel VBA'],
   },
   {
     id: 'career-pryor',
-    when: '2022',
+    when: 'Apr – Aug 2022',
     role: 'CNC Machine Operator',
     org: 'Pryor Metals',
     place: 'Ottawa',
@@ -82,15 +86,34 @@ const nav = [
   { id: 'career', label: 'Career path' },
   { id: 'contact', label: 'Contact' },
 ];
+
+// For search engines: who this site is about.
+const person = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  alternateName: 'Hakim Gtat',
+  url: Astro.site?.href,
+  email: `mailto:${site.email}`,
+  sameAs: [site.github, site.linkedin],
+  address: { '@type': 'PostalAddress', addressLocality: 'Ottawa', addressRegion: 'ON', addressCountry: 'CA' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'McMaster University' },
+});
 ---
 
 <AltLayout>
+  <script
+    is:inline
+    slot="head"
+    type="application/ld+json"
+    set:html={person}
+  />
   <div class="page">
     <header class="side">
       <div class="side-top">
         <p class="status"><span class="dot" aria-hidden="true"></span> Open to work · {site.location.replace(', ON', '')}</p>
         <h1 class="name">{site.name}</h1>
-        <p class="role">Computer engineer</p>
+        <p class="role">{site.role}</p>
         <p class="headline">I automate the boring parts.</p>
         <p class="pitch">
           I build tools that clean up data, sort out tasks and run hardware, so people can spend their time on the
@@ -98,7 +121,7 @@ const nav = [
         </p>
         <p class="looking">
           <span class="looking-label">Looking for</span>
-          Data analysis · IT support · Automation · Embedded &amp; systems roles
+          IT support · Data analysis · Automation · Embedded &amp; systems roles
         </p>
 
         <nav class="toc" aria-label="Sections">
@@ -122,10 +145,10 @@ const nav = [
           <a class="btn btn-primary" href={`mailto:${site.email}`}>
             Say hello <Icon name="arrow-right" class="icon-nudge" />
           </a>
+          {hasResume && <a class="btn btn-soft" href={site.resumePath} download><Icon name="download" /> Resume</a>}
           <div class="socials">
             <a class="social" href={site.github} aria-label="GitHub"><Icon name="github" /></a>
             <a class="social" href={site.linkedin} aria-label="LinkedIn"><Icon name="linkedin" /></a>
-            {hasResume && <a class="social" href={site.resumePath} download aria-label="Download resume"><Icon name="download" /></a>}
             <button type="button" class="social" data-theme-toggle aria-label="Switch to dark theme">
               <Icon name="sun" class="sun" />
               <Icon name="moon" class="moon" />
@@ -195,8 +218,8 @@ const nav = [
           </p>
           <p>
             That's taken me from Python scripts that pull maintenance data to Power BI reports managers actually
-            use. I'm looking for roles in data
-            analysis, IT support, automation and embedded or systems work, and I'm happy to start close to the
+            use. I'm looking for roles in IT
+            support, data analysis, automation and embedded or systems work, and I'm happy to start close to the
             ground and learn fast.
           </p>
           <p class="certs">
@@ -219,7 +242,7 @@ const nav = [
                 </p>
                 <div class="step-card">
                   <h3 class="step-role">
-                    {c.role} <span class="step-org">· {c.org}</span>
+                    {c.role}, <span class="step-org">{c.org}</span>
                   </h3>
                   <p class="step-place">{c.place}</p>
                   {c.bars && (
@@ -259,7 +282,7 @@ const nav = [
 
       <section id="contact" class="section contact" aria-labelledby="contact-title">
         <img class="contact-letter" src="/clay/letter.webp" alt="" width="840" height="840" loading="lazy" />
-        <h2 id="contact-title" class="contact-title">Hiring for data, IT or automation?</h2>
+        <h2 id="contact-title" class="contact-title">Hiring for IT, data or automation?</h2>
         <p class="contact-text">
           I'd love to hear about it. Email is the fastest way to reach me, and I usually reply within a day.
         </p>
@@ -445,6 +468,7 @@ const nav = [
   .socials {
     display: flex;
     gap: 2px;
+    margin-left: -12px; /* lines the first icon up with the text above when the row wraps */
   }
   .social {
     display: grid;
