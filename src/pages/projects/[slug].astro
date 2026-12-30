@@ -20,8 +20,9 @@ const { project } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
 const view = await loadProjectView(project);
-const repoUrl = sourceUrl(data.repo, data.commit);
-const version = data.commit === WORKING_TREE ? 'working tree' : data.commit.slice(0, 7);
+const code = data.repo && data.commit ? { repo: data.repo, commit: data.commit } : null;
+const repoUrl = code ? sourceUrl(code.repo, code.commit) : undefined;
+const version = code?.commit === WORKING_TREE ? 'working tree' : code?.commit.slice(0, 7);
 ---
 
 <AltLayout title={data.title} description={data.summary}>
@@ -30,6 +31,7 @@ const version = data.commit === WORKING_TREE ? 'working tree' : data.commit.slic
     <header class="wrap intro">
       <h1>{data.title}</h1>
       <p class="summary">{data.summary}</p>
+      {data.demoUrl && <a class="btn try" href={data.demoUrl}>Try the demo</a>}
       <dl>
         <div>
           <dt>My role</dt>
@@ -47,13 +49,17 @@ const version = data.commit === WORKING_TREE ? 'working tree' : data.commit.slic
           <dt>Built with</dt>
           <dd>{data.stack.join(', ')}</dd>
         </div>
-        <div>
-          <dt>Source</dt>
-          <dd>
-            {data.repo === SELF_REPO ? <a href={site.github}>This site's repo</a> : <a href={repoUrl}>{data.repo}</a>}
-            <span class="commit">version <span translate="no">{version}</span></span>
-          </dd>
-        </div>
+        {
+          code && (
+            <div>
+              <dt>Source</dt>
+              <dd>
+                {code.repo === SELF_REPO ? <a href={site.github}>This site's repo</a> : <a href={repoUrl}>{code.repo}</a>}
+                <span class="commit">version <span translate="no">{version}</span></span>
+              </dd>
+            </div>
+          )
+        }
       </dl>
     </header>
   </div>
@@ -75,6 +81,7 @@ const version = data.commit === WORKING_TREE ? 'working tree' : data.commit.slic
       }
     </div>
 
+    {code && (
     <section class="code" aria-labelledby="code-title">
       <div class="wrap">
         <h2 id="code-title">Read the real code</h2>
@@ -93,6 +100,7 @@ const version = data.commit === WORKING_TREE ? 'working tree' : data.commit.slic
         }
       </div>
     </section>
+    )}
   </main>
 
   <footer class="wrap foot">
@@ -105,6 +113,11 @@ const version = data.commit === WORKING_TREE ? 'working tree' : data.commit.slic
   .top {
     background: var(--hero);
     color: var(--hero-ink);
+  }
+  .try {
+    margin-top: 28px;
+    background: var(--hero-ink);
+    color: var(--hero);
   }
   .intro {
     padding-block: clamp(40px, 7vw, 96px) clamp(36px, 5vw, 64px);

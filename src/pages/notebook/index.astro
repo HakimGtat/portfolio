@@ -10,7 +10,7 @@ import ChipLogo from '../../components/ChipLogo.astro';
 import { site } from '../../data/site';
 
 const projects = (
-  await getCollection('projects', (p) => import.meta.env.DEV || p.data.status === 'live')
+  await getCollection('projects', (p) => Boolean(p.data.repo) && (import.meta.env.DEV || p.data.status === 'live'))
 ).sort((a, b) => a.data.order - b.data.order);
 
 const hasResume = existsSync(join(process.cwd(), 'public', site.resumePath));
