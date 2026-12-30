@@ -28,7 +28,7 @@ Headline: "I automate the boring parts." Work automation from jobs (Thermo Fishe
 
 - Astro static site, React only for the code explorer island; Cloudflare Pages hosting (planned).
 - Project content: one MDX file per project (`src/content/projects/`), one reviewed JSON explanation per project (`src/content/explanations/`).
-- Two design directions exist for comparison: the original engineering-notebook site at `/` and a clean, professional alternate at `/alt`. One will be kept.
+- The live design is at `/`. The original engineering-notebook design is kept as a backup at `/notebook`.
 - Undecided: custom domain name.
 
 ## Brand Commitments
@@ -40,7 +40,7 @@ Headline: "I automate the boring parts." Work automation from jobs (Thermo Fishe
 ## Evidence on Hand
 
 - Resume projects: C++ Markov prefetcher (−30% average memory access time on MacSim), LiDAR spatial measurement system (MSP432, C), TCP/UDP network servers (Python, sockets), Breezy smart fan (Raspberry Pi, TF Lite; Hakim owned the motor module), SystemVerilog image decompressor.
-- Live on the site so far: only "This Portfolio" (the site itself). The other projects are not on GitHub yet; do not show their code or invent screenshots of them.
+- The site lists only projects whose code is public. The resume projects above are not on GitHub, so they are not on the site; do not show their code or invent screenshots of them.
 - Certifications: AZ-900 (earned), AZ-204 (in progress).
 - No testimonials, logos, employers' endorsements or demo videos exist. Do not fabricate any.
 

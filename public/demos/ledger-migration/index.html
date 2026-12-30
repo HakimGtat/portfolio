@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COBOL to Java ledger</title>
+<meta name="description" content="A nightly COBOL ledger program rewritten in Java. Lay one printout over the other and see if every character matches.">
+<meta name="theme-color" content="#123a33">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="page.js" defer></script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="opening">
+      <h1 id="title">Lay the Java printout over the COBOL one</h1>
+      <p>Every night this program posts charges and payments to customer accounts and adds interest. It was written in COBOL, then rewritten in Java. Where the two printouts agree, <span class="ink-cobol">COBOL’s blue ink</span> and <span class="ink-java">Java’s red ink</span> land on the same spot and turn black.</p>
+    </div>
+
+    <form class="controls" id="controls">
+      <fieldset>
+        <legend>Night</legend>
+        <label><input type="radio" name="night" value="normal" checked><span>Ordinary</span></label>
+        <label><input type="radio" name="night" value="half"><span>Full of half cents</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>How Java rounds the interest</legend>
+        <label><input type="radio" name="java" value="shipped" checked><span>Correctly</span></label>
+        <label><input type="radio" name="java" value="double"><span>With inexact decimals</span></label>
+        <label><input type="radio" name="java" value="bankers"><span>Half cents to even</span></label>
+        <label><input type="radio" name="java" value="cut"><span>Always down</span></label>
+      </fieldset>
+    </form>
+
+    <div class="align">
+      <label for="slide">Slide the Java printout</label>
+      <input type="range" id="slide" min="0" max="100" step="0.5" value="60">
+      <p id="verdict" role="status"></p>
+    </div>
+
+    <div class="desk" id="desk">
+      <div class="sheet cobol"><pre id="cobol" role="region" aria-label="Report printed by the COBOL program"></pre></div>
+      <div class="sheet java" id="film"><pre id="java" role="region" aria-label="Report printed by the Java program"></pre></div>
+    </div>
+    <p class="folded">The middle columns are folded away on a small screen.</p>
+  </section>
+
+  <section class="record" aria-labelledby="record-title">
+    <h2 id="record-title">One account is 48 characters, with nothing in between</h2>
+    <p class="lead">No commas, no decimal point and no minus sign. Both programs find each field by counting columns. Pick a field, or change the balance.</p>
+    <div class="strip" id="strip" role="group" aria-label="Fields of the account record"></div>
+    <div class="reading">
+      <div id="reading" aria-live="polite"></div>
+      <div class="amount">
+        <label for="amount">Balance</label>
+        <input id="amount" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="amount-note">
+        <p id="amount-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="nights" aria-labelledby="nights-title">
+    <div>
+      <h2 id="nights-title">Then a thousand random nights</h2>
+      <p class="lead">A script invents accounts and transactions, damages some of them on purpose and runs both programs. On all 1,000 nights they wrote the same files, byte for byte.</p>
+      <ul id="outcomes"></ul>
+    </div>
+    <div class="grid" id="grid" role="img"></div>
+  </section>
+</main>
+<footer>
+  <a href="https://github.com/HakimGtat/cobol-to-java-ledger">Read the code on GitHub</a>
+  <p>Customers and amounts are made up. The COBOL was compiled with GnuCOBOL 3.1.2 on Linux, not run on an IBM mainframe.</p>
+</footer>
+</body>
+</html>

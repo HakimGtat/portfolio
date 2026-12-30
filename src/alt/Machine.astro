@@ -24,7 +24,7 @@ const jobs = {
     role: 'Engineering',
     input: ['θ=0° d=1.24m', '45,1.80', 'θ=90° 1.10m', '135° d=?', '180:1.31', 'θ=225 1.77', '270°,1.15', '315 1.62m'],
     status: 'Mapped 7 of 8 distance readings into a room outline and dropped 1 bad reading.',
-    real: { text: 'For real: my LiDAR scanner maps a room with a microcontroller', href: '#proj-lidar' },
+    real: { text: 'For real: I studied embedded systems and hardware design at McMaster', href: '#career-mcmaster' },
   },
 };
 ---
@@ -67,24 +67,15 @@ const jobs = {
     </div>
 
     <div class="bot" data-bot aria-hidden="true">
-      <svg viewBox="0 0 240 230">
-        <path class="funnel" d="M78 8h84l-20 40h-44z"></path>
-        <rect class="body" x="46" y="46" width="148" height="122" rx="26"></rect>
-        <rect class="window" x="68" y="64" width="104" height="60" rx="16"></rect>
-        <g class="gear gear-a"><circle cx="102" cy="94" r="15" class="gear-teeth"></circle><circle cx="102" cy="94" r="6" class="gear-hub"></circle></g>
-        <g class="gear gear-b"><circle cx="140" cy="92" r="11" class="gear-teeth b"></circle><circle cx="140" cy="92" r="4" class="gear-hub"></circle></g>
-        <circle class="lamp" cx="176" cy="60" r="7"></circle>
-        <g class="face">
-          <circle class="eye" cx="104" cy="144" r="5"></circle>
-          <circle class="eye" cx="136" cy="144" r="5"></circle>
-          <path class="smile" d="M110 154q10 8 20 0"></path>
-        </g>
-        <rect class="chute" x="192" y="122" width="30" height="22" rx="8"></rect>
-        <rect class="belt" x="22" y="184" width="196" height="18" rx="9"></rect>
-        <line class="belt-marks" x1="34" y1="193" x2="206" y2="193"></line>
-        <rect class="foot" x="62" y="206" width="26" height="14" rx="7"></rect>
-        <rect class="foot" x="152" y="206" width="26" height="14" rx="7"></rect>
-      </svg>
+      <img class="bot-body" src="/clay/robot.webp" alt="" width="960" height="960" />
+      <img class="part gear-a" src="/clay/robot-gear.webp" alt="" style="left:43.0%;top:47.87%" />
+      <img class="part gear-b" src="/clay/robot-gearb.webp" alt="" style="left:58.41%;top:47.18%" />
+      <img class="part eye" src="/clay/robot-eye.webp" alt="" style="left:43.83%;top:66.55%" />
+      <img class="part eye" src="/clay/robot-eye.webp" alt="" style="left:56.17%;top:66.55%" />
+      <img class="part smile" src="/clay/robot-smile.webp" alt="" style="left:50%;top:71.63%" />
+      <img class="part grin" src="/clay/robot-grin.webp" alt="" style="left:50%;top:71.63%" />
+      <img class="part lamp" src="/clay/robot-lamp.webp" alt="" style="left:72.51%;top:28.07%" />
+      <img class="part lamp-on" src="/clay/robot-lampon.webp" alt="" style="left:72.51%;top:28.07%" />
     </div>
 
     <div class="tray tray-out" role="group" aria-labelledby="tray-out-label">
@@ -196,6 +187,7 @@ const jobs = {
       status.textContent = '';
       real.hidden = true;
       bot.classList.remove('is-done');
+      card.classList.remove('is-done-card');
       runLabel.textContent = 'Run';
       state = 'idle';
     }
@@ -272,6 +264,7 @@ const jobs = {
       }
       bot.classList.remove('is-running');
       bot.classList.add('is-done');
+      card.classList.add('is-done-card');
       status.textContent = jobs[job].status;
       realText.textContent = jobs[job].real.text;
       real.href = jobs[job].real.href;
@@ -304,7 +297,8 @@ const jobs = {
     border-radius: 32px;
     background: var(--surface);
     box-shadow: var(--shadow-md), inset 0 0 0 1px var(--line);
-    overflow: hidden;
+    /* clip, not hidden: a hidden box can still be scrolled by scrollIntoView, which pushed the heading out. */
+    overflow: clip;
     /* The stage lays itself out by the card's own width, not the screen's. */
     container-type: inline-size;
   }
@@ -391,7 +385,7 @@ const jobs = {
   /* ---------- Stage: machine in the middle on wide cards; stacked on narrower ones ---------- */
   .stage {
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(170px, 220px) minmax(0, 1.3fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(190px, 260px) minmax(0, 1.3fr);
     grid-template-areas: 'in bot out';
     gap: 16px;
     align-items: center;
@@ -457,73 +451,39 @@ const jobs = {
   }
 
   /* ---------- The machine ---------- */
-  .bot svg {
+  /* Clay, rendered by scripts/clay/render.py: the body is one picture, the moving parts sit on top. The
+     percentages in the markup are the SPOT lines that script prints. */
+  .bot {
+    position: relative;
+    isolation: isolate;
+  }
+  .bot-body {
     display: block;
     width: 100%;
-    overflow: visible;
-    filter: drop-shadow(0 18px 16px rgba(42, 33, 64, 0.14));
+    height: auto;
   }
-  .funnel {
-    fill: var(--teal);
-    stroke: var(--teal);
-    stroke-width: 8;
-    stroke-linejoin: round;
+  .part {
+    position: absolute;
+    width: 19.57%; /* 0.9 of the body picture's 4.6 units */
+    height: auto;
+    margin: -9.78% 0 0 -9.78%;
   }
-  .body {
-    fill: var(--tangerine);
-  }
-  .window {
-    fill: var(--surface);
-  }
-  .gear {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-  .gear-teeth {
-    fill: none;
-    stroke: var(--grape);
-    stroke-width: 9;
-    stroke-dasharray: 5 4;
-  }
-  .gear-teeth.b {
-    stroke: var(--sun);
-    stroke-width: 7;
-    stroke-dasharray: 4 3.5;
-  }
-  .gear-hub {
-    fill: var(--ink);
-  }
-  .lamp {
-    fill: var(--sun);
-    transition: fill 0.3s;
+  .gear-a,
+  .gear-b {
+    filter: drop-shadow(0 2px 2px rgba(42, 33, 64, 0.35));
   }
   .eye {
-    fill: #2a2140;
-    transform-box: fill-box;
-    transform-origin: center;
     animation: blink 5s infinite;
   }
-  .smile {
-    fill: none;
-    stroke: #2a2140;
-    stroke-width: 4;
-    stroke-linecap: round;
+  .grin,
+  .lamp-on,
+  .bot.is-done .smile,
+  .bot.is-done .lamp {
+    visibility: hidden;
   }
-  .chute {
-    fill: var(--teal);
-  }
-  /* Fixed plum, not the theme ink, so the belt and feet stay grounded in dark mode too. */
-  .belt {
-    fill: #2a2140;
-  }
-  .belt-marks {
-    stroke: var(--ground);
-    stroke-width: 4;
-    stroke-linecap: round;
-    stroke-dasharray: 6 12;
-  }
-  .foot {
-    fill: #2a2140;
+  .bot.is-done .grin,
+  .bot.is-done .lamp-on {
+    visibility: visible;
   }
   .bot.is-running .gear-a {
     animation: spin 1.2s linear infinite;
@@ -531,34 +491,20 @@ const jobs = {
   .bot.is-running .gear-b {
     animation: spin 0.9s linear infinite reverse;
   }
-  .bot.is-running .belt-marks {
-    animation: belt 0.6s linear infinite;
-  }
   .bot.is-running .lamp {
     animation: lamp 0.5s steps(2) infinite;
   }
-  .bot.is-running svg {
+  .bot.is-running {
     animation: hum 0.25s ease-in-out infinite alternate;
-  }
-  .bot.is-done .lamp {
-    fill: var(--teal);
-  }
-  .bot.is-done .smile {
-    d: path('M106 150q14 14 28 0');
   }
   @keyframes spin {
     to {
       transform: rotate(360deg);
     }
   }
-  @keyframes belt {
-    to {
-      stroke-dashoffset: -18;
-    }
-  }
   @keyframes lamp {
     50% {
-      fill: var(--tangerine-ink);
+      opacity: 0.35;
     }
   }
   @keyframes hum {
@@ -702,8 +648,10 @@ const jobs = {
     align-items: center;
     justify-content: space-between;
     gap: 10px 20px;
-    min-height: 104px;
     align-content: flex-start;
+  }
+  /* Takes no room until there is a result, so the idle card ends where its trays end. */
+  .is-done-card .after {
     margin-top: 16px;
   }
   .status {
@@ -752,32 +700,56 @@ const jobs = {
     }
   }
 
-  /* Card narrower than ~760px (most laptops in the split layout): machine on top, trays below. */
+  /* Card narrower than ~760px (most laptops in the split layout): the machine stands over its messy pile,
+     with the tidy tray beside both. */
   @container (max-width: 760px) {
     .stage {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-      grid-template-areas: 'bot bot' 'in out';
-      gap: 12px;
-      margin-top: 18px;
+      grid-template-areas: 'bot out' 'in out';
+      grid-template-rows: auto 1fr;
+      gap: 4px 14px;
+      margin-top: 16px;
     }
     .bot {
-      width: 190px;
+      width: min(100%, 215px);
+      margin-block: -12px -4px;
       justify-self: center;
     }
     .tray {
-      min-height: 250px;
+      min-height: 0;
+    }
+    .out {
+      display: grid;
+    }
+    .tray-out {
+      display: grid;
+      grid-template-rows: auto 1fr;
     }
   }
 
-  /* Phone-width card: everything in one column, so each tray gets the full width. */
+  /* Phone-width card: machine beside its messy pile, the tidy tray below at full width. */
   @container (max-width: 460px) {
     .stage {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'bot' 'in' 'out';
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+      grid-template-areas: 'bot in' 'out out';
+      grid-template-rows: auto auto;
       gap: 10px;
     }
     .bot {
-      width: 140px;
+      width: 100%;
+      margin: 0;
+    }
+    /* Run shares a row with the last job instead of taking one of its own. */
+    .mc-controls {
+      justify-content: flex-start;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .jobs {
+      display: contents;
+    }
+    .run {
+      margin-left: auto;
     }
     .tray {
       min-height: 0;

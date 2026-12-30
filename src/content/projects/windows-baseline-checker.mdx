@@ -1,0 +1,41 @@
+---
+title: Windows baseline checker
+summary: A PowerShell tool that checks a Windows PC against 12 federal security settings and explains every failure in plain words.
+order: 10
+status: live
+repo: HakimGtat/windows-baseline-checker
+commit: 871b437ece362a25b927decb387129b3cf5b949f
+role: Personal project. I'm learning how every part of it works, so I can explain what I build. I've run it on my own PC.
+stack: [PowerShell, Windows security, Pester]
+results:
+  - 12 checks, each traced to a numbered federal requirement
+files:
+  - path: BaselineChecker.psm1
+  - path: Invoke-BaselineCheck.ps1
+  - path: tests/BaselineChecker.Tests.ps1
+demoUrl: /demos/windows-baseline-checker/
+demoLabel: Open a sample report
+shots:
+  main:
+    src: /projects/windows-baseline-checker/main.webp
+    caption: "Each block is one security check on a made-up PC. Failed checks stick out in red, and an empty slot means \"couldn't tell\"."
+  detail:
+    src: /projects/windows-baseline-checker/detail.webp
+    caption: "Failed checks come first, each with what was found and how to fix it."
+  phone:
+    src: /projects/windows-baseline-checker/phone.webp
+    caption: "The same report on a phone."
+---
+
+## The problem
+
+The Government of Canada publishes [security settings](https://www.canada.ca/en/government/system/digital-government/policies-standards/enterprise-it-service-common-configurations/endpoint.html) that its Windows computers should meet. Checking them by hand means opening one settings screen after another on every PC.
+
+## How it works
+
+- **It only reads.** The tool looks at things like drive encryption, the firewall and the last update. It never changes a setting.
+- **Reading and judging are separate.** One part collects facts from Windows, and another compares them with the rules. That means the rules can be tested with made-up PCs.
+- **"Unknown" is never a pass.** If a setting can't be read, the report says so instead of guessing.
+- **It makes two reports.** One is a web page for people. The other is a JSON file that the device inventory project can import.
+
+It covers part of the federal standard and doesn't certify that a PC complies.
