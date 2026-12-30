@@ -1,18 +1,35 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import AltLayout from '../alt/AltLayout.astro';
+import SiteHeader from '../alt/SiteHeader.astro';
 ---
 
-<BaseLayout title="Not found">
-  <section class="container nf">
-    <span class="eyebrow">Error 404</span>
-    <h1>Packet dropped.</h1>
-    <p>That page doesn't exist, or it moved. <a href="/">Head back home</a>.</p>
-  </section>
-</BaseLayout>
+<AltLayout title="Page not found">
+  <div class="lost film" data-top-field>
+    <SiteHeader />
+    <main id="main" class="wrap">
+      <h1>This page fell out of the&nbsp;sheet.</h1>
+      <p>The address may be mistyped, or the page has moved.</p>
+      <a class="btn btn-primary" href="/">Go to the home page</a>
+    </main>
+  </div>
+</AltLayout>
 
 <style>
-  .nf {
-    padding: 18vh var(--gutter);
-    max-width: 640px;
+  .lost {
+    min-height: 100svh;
+  }
+  main {
+    padding-block: 12vh;
+  }
+  h1 {
+    max-width: 12ch;
+    font-size: clamp(2.9rem, 8vw, 7rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+  }
+  p {
+    margin: 24px 0;
+    font-size: 1.2rem;
   }
 </style>

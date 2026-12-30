@@ -1,0 +1,37 @@
+---
+title: Care planner
+summary: An app that helps a parent stay on top of a child's many medical appointments. It shows what's next and what's overdue.
+order: 1
+role: I defined the product, set the priorities, chose the design direction and tested it on real devices.
+stack: [JavaScript, Progressive web app, Google Drive, Google Apps Script, Playwright, Cloudflare]
+results:
+  - Works offline on phone and laptop, in English and French
+demoUrl: /demos/care-planner/
+demo:
+  type: image
+  src: /projects/care-planner.webp
+  caption: The home screen. Every person, clinic and appointment in the demo is made up.
+---
+
+## The problem
+
+Some families juggle a long list of specialists: heart, hearing, eyes, thyroid, dentist, therapy and more. Each has its own rhythm. The parent has to remember what's due, what happened last time, and what to tell the next doctor.
+
+## What I built
+
+Open the app and two questions are answered at once: what's next, and what's overdue. Everything else is one tap away, in plain language.
+
+- **Years of history**, searchable, with result files attached to visits.
+- **A doctor summary** to hand to a new specialist.
+- **A separate profile for each child.**
+- **Clinic emails can become appointments**, once the parent confirms them.
+- **Sync between devices** through the family's own Google Drive.
+
+## How it's designed
+
+- **Privacy by default.** There's no central database. Records stay on the device, and in the family's own Drive if they turn on sync.
+- **Nothing changes silently.** An emailed change or cancellation waits for the parent to confirm it.
+- **Emails aren't trusted.** An email can describe an appointment, but it can't give the app instructions.
+- **Undo instead of warnings** for everyday actions.
+
+The code is private. In the demo, Google sign-in and sync are switched off.

@@ -1,0 +1,183 @@
+---
+// The hero's job: a blank with its holes marked out. Punch them one at a time by hand, or run the
+// program and let it do the boring part.
+const FONT: Record<string, string[]> = {
+  h: ['1....', '1....', '1.11.', '11..1', '1...1', '1...1', '1...1'],
+  e: ['.....', '.....', '.111.', '1...1', '11111', '1....', '.111.'],
+  l: ['11.', '.1.', '.1.', '.1.', '.1.', '.1.', '111'],
+  o: ['.....', '.....', '.111.', '1...1', '1...1', '1...1', '.111.'],
+};
+const marks: { x: number; y: number }[] = [];
+let left = 0;
+for (const ch of 'hello') {
+  const rows = FONT[ch];
+  // Down each column in turn, the way the sheet moves under the press.
+  for (let c = 0; c < rows[0].length; c++) {
+    for (let r = 0; r < rows.length; r++) if (rows[r][c] === '1') marks.push({ x: left + c, y: r });
+  }
+  left += rows[0].length + 1;
+}
+const width = left - 1;
+---
+
+<div class="press" data-press>
+  <svg viewBox={`-0.7 -0.7 ${width + 0.4} 7.4`} aria-hidden="true">
+    {
+      marks.map((m) => (
+        <g class="mark" data-mark transform={`translate(${m.x} ${m.y})`}>
+          <rect x="-.5" y="-.5" width="1" height="1" fill="transparent" />
+          <path class="scribe" d="M-.2 0H.2M0-.2V.2" />
+          <circle class="wall" r=".42" />
+          <circle class="hole" r=".375" cy="-.02" />
+          <circle class="slug" r=".38" />
+        </g>
+      ))
+    }
+  </svg>
+  <div class="controls">
+    <p>{marks.length} holes are marked on this blank. Punch them by hand, or run the program.</p>
+    <p class="buttons">
+      <button type="button" class="btn btn-hot" data-run>Run the program</button>
+      <button type="button" class="btn btn-line" data-one>Punch one</button>
+    </p>
+    <p class="count" aria-live="polite" data-count>0 of {marks.length} done</p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-press]').forEach((press) => {
+    const marks = [...press.querySelectorAll<SVGGElement>('[data-mark]')];
+    const run = press.querySelector<HTMLButtonElement>('[data-run]')!;
+    const one = press.querySelector<HTMLButtonElement>('[data-one]')!;
+    const count = press.querySelector<HTMLElement>('[data-count]')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let byHand = 0;
+    let timer = 0;
+
+    const left = () => marks.filter((m) => !m.classList.contains('is-out'));
+    function finish() {
+      clearInterval(timer);
+      timer = 0;
+      run.textContent = 'Load a new blank';
+      one.disabled = true;
+      const program = marks.length - byHand;
+      count.textContent = program ? `Done. You punched ${byHand}, the program did ${program}.` : `Done. You punched all ${byHand} by hand.`;
+    }
+    function hand(mark?: Element) {
+      if (timer || !mark || mark.classList.contains('is-out')) return;
+      mark.classList.add('is-out');
+      byHand++;
+      if (left().length) count.textContent = `${marks.length - left().length} of ${marks.length} done`;
+      else finish();
+    }
+
+    press.querySelector('svg')!.addEventListener('click', (e) => hand((e.target as Element).closest('[data-mark]') ?? undefined));
+    one.addEventListener('click', () => hand(left()[0]));
+    run.addEventListener('click', () => {
+      if (timer) return;
+      if (!left().length) {
+        marks.forEach((m) => m.classList.remove('is-out'));
+        byHand = 0;
+        one.disabled = false;
+        run.textContent = 'Run the program';
+        count.textContent = `0 of ${marks.length} done`;
+        return;
+      }
+      if (still.matches) {
+        marks.forEach((m) => m.classList.add('is-out'));
+        finish();
+        return;
+      }
+      count.textContent = 'Running';
+      timer = window.setInterval(() => {
+        left()[0]?.classList.add('is-out');
+        if (!left().length) finish();
+      }, 32);
+    });
+  });
+</script>
+
+<style>
+  .press {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(260px, 1fr);
+    align-items: center;
+    gap: 24px clamp(28px, 5vw, 80px);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .mark {
+    cursor: pointer;
+  }
+  .scribe {
+    stroke: var(--ink);
+    stroke-width: 0.045;
+  }
+  .mark:hover .scribe {
+    stroke: var(--hot-ink);
+    stroke-width: 0.1;
+  }
+  .wall {
+    fill: var(--wall);
+  }
+  .hole {
+    fill: var(--hole);
+  }
+  .wall,
+  .hole,
+  .slug {
+    visibility: hidden;
+  }
+  .is-out {
+    cursor: default;
+  }
+  .is-out .wall,
+  .is-out .hole {
+    visibility: visible;
+  }
+  .is-out .scribe {
+    visibility: hidden;
+  }
+  /* The disc that drops out of each hole. */
+  .slug {
+    fill: var(--slug);
+    pointer-events: none;
+  }
+  .is-out .slug {
+    visibility: visible;
+    animation: drop 0.42s cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
+  }
+  @keyframes drop {
+    to {
+      transform: translateY(2.4px) scaleY(0.25);
+      opacity: 0;
+    }
+  }
+  .controls {
+    display: grid;
+    gap: 14px;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+    transform: none;
+  }
+  .count {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    min-height: 1.6em;
+  }
+  @media (max-width: 900px) {
+    .press {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -10,7 +10,7 @@ import { sourceUrl, SELF_REPO, WORKING_TREE } from '../../../lib/source';
 import { site } from '../../../data/site';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects', (p) => import.meta.env.DEV || p.data.status === 'live');
+  const projects = await getCollection('projects', (p) => Boolean(p.data.repo) && (import.meta.env.DEV || p.data.status === 'live'));
   return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
 }
 
@@ -21,8 +21,9 @@ const { project } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
 const view = await loadProjectView(project);
-const repoUrl = sourceUrl(data.repo, data.commit);
-const shortCommit = data.commit === WORKING_TREE ? 'working tree' : data.commit.slice(0, 7);
+// This backup design only lists projects with public code (see getStaticPaths).
+const repoUrl = sourceUrl(data.repo!, data.commit!);
+const shortCommit = data.commit === WORKING_TREE ? 'working tree' : data.commit!.slice(0, 7);
 ---
 
 <BaseLayout title={data.title} description={data.summary}>
