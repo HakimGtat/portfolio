@@ -31,10 +31,6 @@ const hasResume = existsSync(join(process.cwd(), 'public', site.resumePath));
       </div>
       <div class="grid">
         {projects.map((project, i) => <ProjectCard project={project} index={i} />)}
-        <div class="card-soon">
-          <span class="hand">more on the bench…</span>
-          <p>LiDAR scanner, network servers, the Breezy smart fan and more are being cleaned up for GitHub.</p>
-        </div>
       </div>
     </section>
 
@@ -121,18 +117,6 @@ const hasResume = existsSync(join(process.cwd(), 'public', site.resumePath));
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 1.25rem;
-  }
-  .card-soon {
-    border: 1.5px dashed var(--rule);
-    border-radius: var(--radius);
-    padding: 1.4rem;
-    color: var(--ink-faint);
-    font-size: 0.92rem;
-  }
-  .card-soon .hand {
-    font-size: 1.5rem;
-    display: block;
-    margin-bottom: 0.4rem;
   }
 
   .about {

@@ -1,0 +1,34 @@
+---
+title: Payroll tax calculator
+summary: Works out the 2027 deductions on an Ontario salary payment, with an Angular page, a Java service and the tax math in COBOL.
+order: 13
+status: draft
+repo: HakimGtat/payroll-tax-calculator
+# Not on GitHub yet. Set status to live once this commit is public.
+commit: bb742a7a925164350f39d8ca6e7b071a750b094c
+role: Personal learning project. Claude wrote the first version, and I'm studying how it works.
+stack: [COBOL, Java, Angular, Spring Boot]
+results:
+  - Matches CRA's online calculator to the cent on 10 test pays
+files:
+  - path: cobol/PAYCALC.cbl
+  - path: backend/src/main/java/ca/hakim/payroll/CobolCalculator.java
+  - path: backend/src/main/java/ca/hakim/payroll/PayrollRecord.java
+  - path: web/src/app/app.ts
+demo:
+  type: image
+  src: /projects/payroll-tax-calculator.png
+  caption: The calculator with a made-up salary.
+---
+
+## The problem
+
+Every pay in Ontario has CPP, EI, federal tax and Ontario tax taken off, and each has its own rates and yearly limits. The Canada Revenue Agency (CRA) publishes the formulas employers use.
+
+## How it works
+
+- **An Angular page** takes the pay details and shows the result as a pay statement.
+- **A Java service** checks the input, passes it to the COBOL program as one fixed-width line of text and reads one line back.
+- **A COBOL program** does all the tax math, with the 2027 rates kept in one file.
+
+It covers salaried pay only, and leaves out things like bonuses and RRSP deductions. For real payroll, use [CRA's own calculator](https://www.canada.ca/pdoc).

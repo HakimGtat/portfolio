@@ -7,7 +7,7 @@ interface Props {
   description?: string;
 }
 const { title, description = site.description } = Astro.props;
-const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · I automate the boring parts`;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name}: I automate the boring parts`;
 ---
 
 <!doctype html>
@@ -17,15 +17,12 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · I automa
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#fffaf6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#17142a" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#ffc94a" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#33285f" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap"
-    />
     <script is:inline>
       try {
         const t = localStorage.getItem('theme');
@@ -35,7 +32,6 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · I automa
   </head>
   <body class="alt">
     <a class="skip" href="#main">Skip to content</a>
-    <div class="spotlight" aria-hidden="true"></div>
     <slot />
 
     <script>
@@ -50,7 +46,9 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · I automa
       function syncTheme() {
         const dark = isDark();
         toggles.forEach((b) => b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme'));
-        const bg = getComputedStyle(document.body).backgroundColor;
+        // The bar matches whatever sits at the top of the page.
+        const top = document.querySelector('[data-top-field]') ?? document.body;
+        const bg = getComputedStyle(top).backgroundColor;
         metas.forEach((m) => {
           m.removeAttribute('media');
           m.content = bg;
@@ -71,17 +69,6 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · I automa
       // Following the device's theme? Then keep label and bar colour right if it changes mid-visit.
       matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
 
-      // Soft light that follows the cursor.
-      if (matchMedia('(pointer: fine)').matches) {
-        let frame = 0;
-        addEventListener('pointermove', (e) => {
-          cancelAnimationFrame(frame);
-          frame = requestAnimationFrame(() => {
-            root.style.setProperty('--mx', `${e.clientX}px`);
-            root.style.setProperty('--my', `${e.clientY}px`);
-          });
-        });
-      }
     </script>
   </body>
 </html>
