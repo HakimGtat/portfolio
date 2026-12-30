@@ -23,7 +23,7 @@ Hakim Gtat's personal portfolio and project hub. Live at https://applai.kimo-g.w
 ## Rules
 
 - List only projects a visitor can open: the code is public on GitHub, or there's a `demoUrl` that works without it. Until then keep `status: draft`, which leaves the project out of production builds.
-- Say plainly when Claude wrote the first version of a project.
+- Hakim's wording rule (2026-12-29): project pages don't mention Claude or Claude Code as the way a project was built. Say what it does, how it works and what Hakim is learning from it. Don't claim the code was hand-written either.
 - Never invent facts: results and numbers come only from Hakim's resume or what he says. Label demo data as sample data. `career-ops` is someone else's open-source project; never present it as his.
 - Walkthrough line ranges point at a pinned commit. When code shown in a walkthrough changes, bump the project's `commit`, update the explanation's `commit` and ranges (or re-run `npm run explain`), and have Hakim re-review.
 - Ask before every commit and before every push. Pushing to `main` deploys the live site.
