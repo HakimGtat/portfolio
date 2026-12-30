@@ -19,7 +19,7 @@ Hakim Gtat's personal portfolio and project hub. Live at https://applai.kimo-g.w
 - `src/content/explanations/*.json`: one walkthrough per project, same slug. `reviewed: false` blocks production builds.
 - `src/lib/`: `source.ts` (reads code from GitHub at a pinned commit), `validate.ts` (line-range checks), `project.ts` (loads and highlights), `notes.ts` (formats notes, `[[glossary]]` terms from `src/data/glossary.ts`).
 - `src/components/explorer/ProjectExplorer.tsx`: the shared "Explain this" code viewer (React island), styled per design via CSS variables.
-- `src/data/site.ts`: name, email, links, description, certifications. `public/resume.pdf` makes the resume links appear.
+- `src/data/site.ts`: name, email, links, description, certifications. `resumePath` names the resume file in `public/`.
 
 ## Rules
 
@@ -34,11 +34,13 @@ Hakim Gtat's personal portfolio and project hub. Live at https://applai.kimo-g.w
 
 ## Demos
 
-`public/demos/<slug>/` holds a finished app served as it is. `care-planner` is the demo build with made-up people; the real app's repository stays private. `windows-baseline-checker` is a sample report for a made-up PC, and `ledger-migration` is the `showcase/` page from its own repository. `payroll-tax-calculator` is a static copy of the Angular page with results worked out in advance by the COBOL program, in $50 steps up to $15,000, because the real page needs its Java service.
+`public/demos/<slug>/` holds a finished app served as it is. `care-planner` is the demo build with made-up people; the real app's repository stays private. `windows-baseline-checker` is a sample report for a made-up PC, and `cobol-to-java` is the `showcase/` page from its own repository. `payroll-tax-calculator` is a static copy of the Angular page with results worked out in advance by the COBOL program, in $50 steps up to $15,000, because the real page needs its Java service.
 
 ## Deploy
 
 Cloudflare Workers Builds deploys `main` automatically. `wrangler.jsonc` uploads `dist/` as static assets; its `name` must match the Worker (`applai`). Node 24 is pinned in `.node-version`. No Cloudflare adapter: the site is fully static.
+
+Cloudflare keeps serving the old copy of a file in `public/` when its contents change but its address doesn't (seen 2026-12-30 with the resume, screens and a demo). Give a changed file a new name, update what links to it, and redirect the old address in `public/_redirects` if people may have it.
 
 ## Adding a project
 
