@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://applai.kimo-g.workers.dev/sitemap.xml

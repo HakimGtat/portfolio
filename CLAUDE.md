@@ -36,6 +36,8 @@ Hakim Gtat's personal portfolio and project hub. Live at https://applai.kimo-g.w
 
 `public/demos/<slug>/` holds a finished app served as it is. `care-planner` is the demo build with made-up people; the real app's repository stays private. `windows-baseline-checker` is a sample report for a made-up PC, and `cobol-to-java` is the `showcase/` page from its own repository. `payroll-tax-calculator` is a static copy of the Angular page with results worked out in advance by the COBOL program, in $50 steps up to $15,000, because the real page needs its Java service.
 
+`public/social/<slug>.jpg` is the picture shown when a project page is shared. `scripts/social/make.mjs` draws them from the built pages; run it after a project's screens or title change. `src/pages/sitemap.xml.ts` lists live projects by itself.
+
 ## Deploy
 
 Cloudflare Workers Builds deploys `main` automatically. `wrangler.jsonc` uploads `dist/` as static assets; its `name` must match the Worker (`applai`). Node 24 is pinned in `.node-version`. No Cloudflare adapter: the site is fully static.

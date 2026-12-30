@@ -4,7 +4,7 @@
   --paper-raised: #fffdf8;
   --ink: #1b2330;
   --ink-soft: #4a5566;
-  --ink-faint: #7d8796;
+  --ink-faint: #5f6979;
   --rule: #dcd8cc;
   --grid: rgba(23, 128, 143, 0.07);
   --teal: #12808f;
@@ -17,7 +17,7 @@
   --code-bg: #fbfaf6;
   --shadow: 0 1px 0 rgba(27, 35, 48, 0.04), 0 8px 24px -12px rgba(27, 35, 48, 0.18);
 
-  --tag-language: #12808f;
+  --tag-language: #0d6875;
   --tag-hardware: #b4531a;
   --tag-networking: #7a35c2;
   --tag-tools: #4a5566;
@@ -38,7 +38,7 @@
     --paper-raised: #142035;
     --ink: #e6ebf2;
     --ink-soft: #a9b4c4;
-    --ink-faint: #75829a;
+    --ink-faint: #93a0b7;
     --rule: #26344d;
     --grid: rgba(56, 189, 206, 0.06);
     --teal: #3cc3d2;
@@ -63,7 +63,7 @@
   --paper-raised: #142035;
   --ink: #e6ebf2;
   --ink-soft: #a9b4c4;
-  --ink-faint: #75829a;
+  --ink-faint: #93a0b7;
   --rule: #26344d;
   --grid: rgba(56, 189, 206, 0.06);
   --teal: #3cc3d2;
