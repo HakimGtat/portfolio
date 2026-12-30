@@ -24,8 +24,8 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name}: I automate
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta name="theme-color" content="#ffc94a" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#33285f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fffaf6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#17142a" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
       try {
@@ -36,6 +36,7 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name}: I automate
   </head>
   <body class="alt">
     <a class="skip" href="#main">Skip to content</a>
+    <div class="spotlight" aria-hidden="true"></div>
     <slot />
 
     <script>
@@ -73,6 +74,17 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name}: I automate
       // Following the device's theme? Then keep label and bar colour right if it changes mid-visit.
       matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
 
+      // Soft light that follows the cursor.
+      if (matchMedia('(pointer: fine)').matches) {
+        let frame = 0;
+        addEventListener('pointermove', (e) => {
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(() => {
+            root.style.setProperty('--mx', `${e.clientX}px`);
+            root.style.setProperty('--my', `${e.clientY}px`);
+          });
+        });
+      }
     </script>
   </body>
 </html>

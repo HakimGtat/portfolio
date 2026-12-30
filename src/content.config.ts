@@ -2,6 +2,8 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+const shot = z.object({ src: z.string(), caption: z.string() });
+
 // Hand-written project pages. Everything factual (role, results) lives here, never in AI drafts.
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/projects' }),
@@ -25,6 +27,9 @@ const projects = defineCollection({
       .default([]),
     // A running version visitors can use, such as /demos/<slug>/.
     demoUrl: z.string().optional(),
+    demoLabel: z.string().default('Try the demo'),
+    // The project's own screens, never a picture of code. main and detail are 1440x900 windows, phone is 390x844.
+    shots: z.object({ main: shot, detail: shot.optional(), phone: shot.optional() }).optional(),
     demo: z
       .object({
         type: z.enum(['video', 'youtube', 'image']),

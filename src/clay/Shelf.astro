@@ -1,0 +1,114 @@
+---
+// The projects as clay models on two shelves. On the home page each one jumps to its card; on a
+// project page it opens the next project.
+import type { CollectionEntry } from 'astro:content';
+import { lookOf } from './models';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+  href: (id: string) => string;
+  label: string;
+}
+const { projects, href, label } = Astro.props;
+---
+
+<nav class="shelf" aria-label={label}>
+  <ul role="list" style={`--n:${projects.length > 5 ? 3 : projects.length}`}>
+    {
+      projects.map((p) => (
+        <li>
+          <a href={href(p.id)}>
+            {lookOf(p.id).model && <img src={lookOf(p.id).model} alt="" width="840" height="840" />}
+            <span>{p.data.title}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .shelf {
+    border-radius: 32px;
+    overflow: hidden;
+    background: var(--shelf-wall);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  /* Each row is its own shelf: wall behind the model, ledge under it. */
+  li {
+    background: linear-gradient(var(--shelf-wall) 52%, var(--shelf-ledge) 52%);
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    padding: 6px 6px 18px;
+    border-radius: 24px;
+    color: var(--ink);
+    text-align: center;
+    text-decoration: none;
+  }
+  a:focus-visible {
+    outline-offset: -6px;
+  }
+  img {
+    display: block;
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    transform-origin: 50% 84%;
+    transition: transform 0.45s var(--spring);
+  }
+  span {
+    margin-top: -10px;
+    max-width: 11rem;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  @media (hover: hover) {
+    a:hover img {
+      transform: scale(1.08, 0.93);
+    }
+    a:hover span {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+  }
+  a:active img {
+    transform: scale(1.18, 0.78);
+    transition-duration: 0.08s;
+  }
+  @media (max-width: 760px) {
+    ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    /* Five models leave a gap at the end of the second shelf; carry the ledge through it. */
+    ul:has(li:last-child:nth-child(3n + 2))::after {
+      content: '';
+      background: linear-gradient(var(--shelf-wall) 52%, var(--shelf-ledge) 52%);
+    }
+  }
+  @media (max-width: 520px) {
+    .shelf {
+      border-radius: 24px;
+      margin-inline: -6px;
+    }
+    a {
+      padding: 4px 2px 14px;
+    }
+    span {
+      margin-top: -4px;
+      font-size: 13.5px;
+    }
+  }
+</style>
