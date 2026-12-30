@@ -7,8 +7,8 @@ export const site = {
   email: 'ah.gtat@gmail.com',
   github: 'https://github.com/HakimGtat',
   linkedin: 'https://www.linkedin.com/in/hakimgtat',
-  // Drop a resume at public/resume.pdf and the download link appears automatically.
-  resumePath: '/resume.pdf',
+  // The resume in public/. A new one needs a new file name (see CLAUDE.md, Deploy); the link hides itself if the file is missing.
+  resumePath: '/Hakim-Gtat-resume-2026-12-30.pdf',
   description:
     'Abdelhakim Gtat, computer engineer in Ottawa. I automate the boring parts: data clean-up and reporting, IT and support tasks, and embedded systems. Open to data, IT support, automation and embedded roles.',
   certifications: [
