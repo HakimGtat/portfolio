@@ -1,0 +1,94 @@
+---
+// A project's own screens on a field of colour: the main one, with the phone version beside it if there is one.
+interface Shot {
+  src: string;
+  caption: string;
+}
+interface Props {
+  main: Shot;
+  phone?: Shot;
+  field: string;
+  eager?: boolean;
+  /** Card: the window runs off the bottom edge. Full: the whole screen shows. */
+  size?: 'card' | 'full';
+}
+const { main, phone, field, eager = false, size = 'card' } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+---
+
+<div class:list={['show', `f-${field}`, size, { duo: phone }]}>
+  <img class="screen" src={main.src} alt={main.caption} width="1440" height="900" loading={loading} />
+  {phone && <img class="phone" src={phone.src} alt={phone.caption} width="390" height="844" loading={loading} />}
+</div>
+
+<style>
+  .show {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--field);
+  }
+  .f-tangerine {
+    --field: var(--field-tangerine);
+  }
+  .f-grape {
+    --field: var(--field-grape);
+  }
+  .f-teal {
+    --field: var(--field-teal);
+  }
+  .f-sun {
+    --field: var(--field-sun);
+  }
+  img {
+    display: block;
+    height: auto;
+    background: #fff;
+  }
+  .screen {
+    border-radius: 12px;
+    box-shadow: 0 1px 0 rgba(42, 33, 64, 0.1), 0 18px 40px -12px rgba(42, 33, 64, 0.45);
+  }
+  .phone {
+    position: absolute;
+    border-radius: 22px;
+    box-shadow: 0 0 0 5px #2a2140, 0 18px 36px -8px rgba(42, 33, 64, 0.6);
+  }
+
+  .card {
+    aspect-ratio: 16 / 9.4;
+  }
+  .card .screen {
+    width: 88%;
+    margin: 6% 6% 0;
+  }
+  .card.duo .screen {
+    width: 85%;
+    margin: 6% 0 0 4.5%;
+  }
+  .card .phone {
+    width: 20%;
+    right: 3.5%;
+    top: 32%;
+    border-radius: clamp(10px, 2vw, 18px);
+  }
+
+  .full {
+    padding: clamp(16px, 5vw, 64px);
+  }
+  .full .screen {
+    width: 100%;
+  }
+  .full.duo {
+    padding-bottom: clamp(32px, 8vw, 96px);
+  }
+  .full.duo .screen {
+    width: 90%;
+  }
+  .full .phone {
+    width: 21%;
+    right: clamp(16px, 4vw, 48px);
+    bottom: clamp(16px, 3.4vw, 40px);
+    border-radius: clamp(10px, 2vw, 24px);
+  }
+</style>

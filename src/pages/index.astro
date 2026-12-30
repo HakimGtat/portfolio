@@ -6,6 +6,9 @@ import AltLayout from '../alt/AltLayout.astro';
 import Machine from '../alt/Machine.astro';
 import Icon from '../alt/Icon.astro';
 import CopyEmail from '../alt/CopyEmail.astro';
+import Shelf from '../clay/Shelf.astro';
+import Showcase from '../clay/Showcase.astro';
+import { lookOf } from '../clay/models';
 import { site } from '../data/site';
 
 const live = (
@@ -14,62 +17,22 @@ const live = (
 
 type Colour = 'grape' | 'teal' | 'tangerine' | 'sun';
 
-// Resume projects still being written up. Facts only, from the resume; tags in plain words.
-const upcoming = [
-  {
-    id: 'proj-prefetch',
-    title: 'Markov prefetcher',
-    result: '−30% average memory access time',
-    summary: 'Predicts the next memory address a program needs and loads it into cache before it is asked for.',
-    tags: ['C++', 'Linux', 'CPU simulator'],
-    colour: 'teal' as Colour,
-  },
-  {
-    id: 'proj-breezy',
-    title: 'Breezy smart fan',
-    result: 'Tracks people at 25 FPS',
-    summary: 'A fan that finds people with an on-device vision model and aims itself at them. I built the motor control.',
-    tags: ['Python', 'Raspberry Pi', 'Computer vision'],
-    colour: 'sun' as Colour,
-  },
-  {
-    id: 'proj-lidar',
-    title: 'LiDAR room scanner',
-    result: 'Full 360° room scans',
-    summary: 'A microcontroller turns a distance sensor all the way round and maps the room from the readings.',
-    tags: ['Embedded C', 'Microcontroller', 'Python plots'],
-    colour: 'tangerine' as Colour,
-  },
-  {
-    id: 'proj-network',
-    title: 'Network servers',
-    result: 'TCP and UDP, IPv4 and IPv6',
-    summary: 'Client and server programs that move data between machines over both kinds of connection.',
-    tags: ['Python', 'Networking', 'Sockets'],
-    colour: 'teal' as Colour,
-  },
-  {
-    id: 'proj-image',
-    title: 'Image decompressor',
-    result: 'Built in hardware',
-    summary: 'A chip design that rebuilds a compressed image step by step, written as a set of state machines.',
-    tags: ['SystemVerilog', 'Digital hardware'],
-    colour: 'grape' as Colour,
-  },
-];
-
+// Facts and numbers come from Hakim's resume. Don't add or round any. `bars` are drawn as clay strips cut to
+// scale: `after` is the length of the second strip when the first one is 1.
 const career = [
   {
     id: 'career-pepsi',
     when: '2025 – 2026',
-    role: 'Warehouse Supervisor',
+    role: 'Inventory Planner',
     org: 'Pepsi',
     place: 'Ottawa',
     colour: 'tangerine' as Colour,
+    bars: [
+      { of: 'Processing time', after: '0.6', figure: '40%', text: 'less processing time for orders, deliveries and invoicing, after I helped roll out SAP and Microsoft Azure at my site.' },
+      { of: 'Picking efficiency', after: '1.2', figure: '20%', text: 'better picking efficiency, and less breakage, after I reorganized how products were sequenced.' },
+    ],
     points: [
-      'Helped roll out SAP and Microsoft Azure at my site, cutting processing time for orders, deliveries and invoicing by 40%.',
       'Built Excel and Power BI dashboards for productivity, breakage and on-time shipping that management reported from.',
-      'Supervised about 100 people and ran the daily scrum to keep weekly shipping quotas on track.',
     ],
     tags: ['SAP', 'Azure', 'Power BI', 'Excel'],
   },
@@ -91,9 +54,11 @@ const career = [
     org: 'Thermo Fisher Scientific',
     place: 'Mississauga',
     colour: 'teal' as Colour,
+    bars: [
+      { of: 'Reporting speed', after: '1.8', figure: '80%', text: 'faster company-wide KPI reporting, from SQL on the IBM Maximo asset database and a Power BI pipeline.' },
+      { of: 'Unplanned downtime', after: '0.8', figure: '20%', text: 'less unplanned downtime. I automated recurring data pulls with Python and showed management the failure patterns, and they changed the schedules.' },
+    ],
     points: [
-      'Automated recurring data pulls with Python and showed the failure patterns to management, which led to schedule changes that cut unplanned downtime by 20%.',
-      'Wrote SQL against the IBM Maximo asset database and built a Power BI pipeline that made company-wide KPI reporting 80% faster.',
       'Led root cause investigations on equipment failures at a GMP-regulated plant.',
     ],
     tags: ['Python', 'SQL', 'Power BI', 'IBM Maximo'],
@@ -177,47 +142,45 @@ const nav = [
       <section id="projects" class="section" aria-labelledby="projects-title">
         <h2 id="projects-title" class="section-title">Projects</h2>
 
-        <ul class="featured" role="list">
-          {
-            live.map((p) => (
-              <li>
-                <a class="feature" href={`/projects/${p.id}/`} aria-label={`Read the write-up: ${p.data.title}`}>
-                  <span class="feature-badge pill pill-grape">Full write-up and code</span>
-                  <h3 class="feature-title">{p.data.title}</h3>
-                  <p class="feature-sum">{p.data.summary}</p>
-                  <p class="feature-meta">
-                    {p.data.stack.slice(0, 4).map((t) => (
-                      <span class="pill">{t}</span>
-                    ))}
-                  </p>
-                  <span class="feature-cta">
-                    Read the write-up <Icon name="arrow-right" />
-                  </span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+        <Shelf projects={live} href={(id) => `#${id}`} label="Jump to a project" />
 
-        <div class="resume-head">
-          <h3 class="resume-title">From my resume</h3>
-          <p class="resume-note">Write-ups with code are on the way.</p>
-        </div>
-        <ul class="resume-list" role="list">
+        <ul class="cards" role="list">
           {
-            upcoming.map((p) => (
-              <li id={p.id} class={`rp c-${p.colour}`}>
-                <span class="rp-dot" aria-hidden="true" />
-                <div>
-                  <p class="rp-top">
-                    <span class="rp-title">{p.title}</span>
-                    <span class="rp-result">{p.result}</span>
-                  </p>
-                  <p class="rp-sum">{p.summary}</p>
-                  <p class="rp-tags">{p.tags.join(' · ')}</p>
-                </div>
-              </li>
-            ))
+            live.map((p) => {
+              const { model, field } = lookOf(p.id);
+              return (
+                <li id={p.id} class="card">
+                  {p.data.shots && <Showcase main={p.data.shots.main} phone={p.data.shots.phone} field={field} />}
+                  <div class="card-text">
+                    <div class="card-head">
+                      {model && <img src={model} alt="" width="840" height="840" loading="lazy" />}
+                      <div>
+                        <h3 class="card-title">
+                          <a href={`/projects/${p.id}/`}>{p.data.title}</a>
+                        </h3>
+                        {p.data.results[0] && <p class="card-result">{p.data.results[0]}</p>}
+                      </div>
+                    </div>
+                    <p class="card-sum">{p.data.summary}</p>
+                    <p class="card-meta">
+                      {p.data.stack.slice(0, 4).map((t) => (
+                        <span class="pill">{t}</span>
+                      ))}
+                    </p>
+                    <p class="card-actions">
+                      <span class="card-cta" aria-hidden="true">
+                        See the project <Icon name="arrow-right" />
+                      </span>
+                      {p.data.demoUrl && (
+                        <a class="card-demo" href={p.data.demoUrl}>
+                          {p.data.demoLabel}
+                        </a>
+                      )}
+                    </p>
+                  </div>
+                </li>
+              );
+            })
           }
         </ul>
       </section>
@@ -226,13 +189,13 @@ const nav = [
         <h2 id="about-title" class="section-title">About</h2>
         <div class="about">
           <p>
-            I studied computer engineering at McMaster, and I've worked on a plant floor, in a warehouse and in
+            I studied computer engineering at McMaster, and I've worked on a plant floor, in inventory planning and in
             code. The common thread is that I can't leave a repetitive job alone: if something is done by hand
             every week, I want to script it, dashboard it or build a machine for it.
           </p>
           <p>
-            That's taken me from Python scripts that pull maintenance data, to Power BI reports managers
-            actually use, to microcontrollers that measure a room on their own. I'm looking for roles in data
+            That's taken me from Python scripts that pull maintenance data to Power BI reports managers actually
+            use. I'm looking for roles in data
             analysis, IT support, automation and embedded or systems work, and I'm happy to start close to the
             ground and learn fast.
           </p>
@@ -259,6 +222,22 @@ const nav = [
                     {c.role} <span class="step-org">· {c.org}</span>
                   </h3>
                   <p class="step-place">{c.place}</p>
+                  {c.bars && (
+                    <div class="bars">
+                      <p class="bars-key">
+                        <span class="key-before">Before</span> <span class="key-after">After</span>
+                      </p>
+                      {c.bars.map((b) => (
+                        <div class="bar">
+                          <p class="bar-of">{b.of}</p>
+                          <img src={`/clay/strip-${b.after}.webp`} alt="" width="1400" height="336" loading="lazy" />
+                          <p class="bar-text">
+                            <strong>{b.figure}</strong> {b.text}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   <ul class="step-points" role="list">
                     {c.points.map((pt) => (
                       <li>{pt}</li>
@@ -279,6 +258,7 @@ const nav = [
       </section>
 
       <section id="contact" class="section contact" aria-labelledby="contact-title">
+        <img class="contact-letter" src="/clay/letter.webp" alt="" width="840" height="840" loading="lazy" />
         <h2 id="contact-title" class="contact-title">Hiring for data, IT or automation?</h2>
         <p class="contact-text">
           I'd love to hear about it. Email is the fastest way to reach me, and I usually reply within a day.
@@ -298,8 +278,7 @@ const nav = [
 
       <footer class="foot">
         <p>
-          Built by me with Astro. Curious how?{' '}
-          <a href="/projects/portfolio-site/">See how this site works</a>.
+          Made with Astro and a lot of clay. <a href="/projects/portfolio-site/">See how this site works</a>.
         </p>
       </footer>
     </main>
@@ -521,149 +500,114 @@ const nav = [
     margin-bottom: 20px;
   }
 
-  /* Featured write-up: the one card that opens, so the only one that lifts. */
-  .featured {
+  /* Projects: one card each, led by the project's own screens. The whole card opens the project. */
+  .cards {
+    display: grid;
+    gap: 28px;
     list-style: none;
-    margin: 0;
+    margin: 28px 0 0;
     padding: 0;
   }
-  .feature {
-    display: grid;
-    gap: 10px;
-    padding: 26px 28px;
-    border-radius: 24px;
+  .card {
+    position: relative;
+    padding: 10px 10px 0;
+    border-radius: 32px;
     background: var(--surface);
     box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line);
-    color: inherit;
-    text-decoration: none;
+    scroll-margin-top: 24px;
     transition: transform 0.4s var(--spring), box-shadow 0.25s;
   }
-  .feature:hover {
+  .card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow-md), inset 0 0 0 2px var(--grape);
   }
-  .feature-badge {
-    justify-self: start;
+  .card:target {
+    box-shadow: var(--shadow-md), inset 0 0 0 3px var(--grape);
   }
-  .feature-title {
-    font-size: 1.6rem;
+  .card-text {
+    display: grid;
+    gap: 12px;
+    padding: 14px 18px 24px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-head img {
+    width: 96px;
+    height: 96px;
+    margin: 0 0 0 -14px;
+    flex-shrink: 0;
+  }
+  .card-title {
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
     font-weight: 800;
-    transition: color 0.2s;
   }
-  .feature:hover .feature-title {
-    color: var(--grape-ink);
+  .card-title a {
+    text-decoration: none;
   }
-  .feature-sum {
-    color: var(--ink-2);
+  .card-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 32px;
+  }
+  .card-title a:focus-visible {
+    outline: none;
+  }
+  .card-title a:focus-visible::after {
+    outline: 3px solid var(--grape);
+    outline-offset: 3px;
+  }
+  .card-result {
+    margin-top: 4px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--teal-ink);
+  }
+  .card-sum {
     max-width: 36rem;
+    color: var(--ink-2);
   }
-  .feature-meta {
+  .card-meta {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
   }
-  .feature-cta {
-    justify-self: start;
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    margin-top: 4px;
+  }
+  .card-cta {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin-top: 4px;
-    padding: 9px 16px;
+    min-height: 44px;
+    padding: 0 18px;
     border-radius: 999px;
     background: var(--ink);
     color: var(--ground);
     font-weight: 700;
     font-size: 15px;
   }
-  .feature-cta :global(.icon) {
+  .card-cta :global(.icon) {
     transition: transform 0.35s var(--spring);
   }
-  .feature:hover .feature-cta :global(.icon) {
+  .card:hover .card-cta :global(.icon) {
     transform: translateX(4px);
   }
-
-  /* Resume projects: a compact, static list led by each result. */
-  .resume-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 16px;
-    margin: 36px 0 6px;
-  }
-  .resume-title {
-    font-size: 1.2rem;
-  }
-  .resume-note {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink-2);
-  }
-  .resume-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .rp {
-    display: grid;
-    grid-template-columns: 12px minmax(0, 1fr);
-    gap: 14px;
-    padding: 16px 0;
-    border-top: 1px solid var(--line);
-    scroll-margin-top: 80px;
-  }
-  .rp:target {
-    background: var(--sun-soft);
-    border-radius: 14px;
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-  .rp-dot {
-    width: 12px;
-    height: 12px;
-    margin-top: 7px;
-    border-radius: 50%;
-    background: var(--c, var(--grape));
-  }
-  .rp.c-teal {
-    --c: var(--teal);
-  }
-  .rp.c-tangerine {
-    --c: var(--tangerine);
-  }
-  .rp.c-sun {
-    --c: var(--sun);
-  }
-  .rp.c-grape {
-    --c: var(--grape);
-  }
-  .rp-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px 12px;
-  }
-  .rp-title {
-    font-family: var(--display);
-    font-size: 1.15rem;
+  .card-demo {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-  .rp-result {
-    font-size: 14.5px;
-    font-weight: 700;
-    color: var(--teal-ink);
-  }
-  .rp-sum {
-    margin-top: 2px;
-    color: var(--ink-2);
-    font-size: 16px;
-  }
-  .rp-tags {
-    margin-top: 4px;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--ink-2);
+    color: var(--grape-ink);
   }
 
   /* About */
@@ -762,6 +706,62 @@ const nav = [
     font-size: 14px;
     color: var(--ink-2);
   }
+  /* Results as rolled strips of clay, cut to scale. */
+  .bars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 20px;
+    margin: 14px -8px 16px;
+    padding: 14px 18px 20px;
+    border-radius: 18px;
+    background: var(--c-soft);
+  }
+  .bars-key {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .bars-key span::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 10px;
+    margin-right: 7px;
+    border-radius: 5px;
+    background: var(--sun);
+  }
+  .bars-key .key-after::before {
+    background: var(--grape);
+  }
+  .bar-of {
+    margin-top: 10px;
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+  .bar img {
+    display: block;
+    width: calc(100% + 16px);
+    height: auto;
+    margin: 2px -8px 4px;
+  }
+  .bar-text {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .bar-text strong {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--display);
+    font-size: clamp(2.4rem, 4vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--ink);
+  }
   .step-points {
     margin: 10px 0 0;
     padding-left: 1.1rem;
@@ -785,6 +785,12 @@ const nav = [
     padding: clamp(28px, 4vw, 44px);
     border-radius: 28px;
     background: var(--grape-soft);
+  }
+  .contact-letter {
+    float: right;
+    width: clamp(130px, 17vw, 220px);
+    height: auto;
+    margin: -28px -20px 0 8px;
   }
   .contact-title {
     font-size: clamp(1.7rem, 3vw, 2.4rem);
@@ -923,8 +929,20 @@ const nav = [
     }
   }
   @media (max-width: 520px) {
-    .feature {
-      padding: 20px;
+    .card {
+      padding: 6px 6px 0;
+      border-radius: 28px;
+    }
+    .card-text {
+      padding: 10px 14px 20px;
+    }
+    .card-head img {
+      width: 80px;
+      height: 80px;
+    }
+    .bars {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 14px 14px 18px;
     }
   }
 </style>

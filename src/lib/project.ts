@@ -30,6 +30,7 @@ export interface ProjectView {
 const LANGS: Record<string, string> = {
   ts: 'ts', tsx: 'tsx', js: 'js', mjs: 'js', jsx: 'jsx', astro: 'astro', css: 'css', json: 'json',
   c: 'c', h: 'c', cpp: 'cpp', cc: 'cpp', hpp: 'cpp', py: 'python', sv: 'systemverilog',
+  ps1: 'powershell', psm1: 'powershell', java: 'java', cbl: 'cobol', cpy: 'cobol', sql: 'sql', html: 'html',
   v: 'verilog', md: 'md', mdx: 'mdx', sh: 'bash', yml: 'yaml', yaml: 'yaml',
 };
 
@@ -55,6 +56,7 @@ export async function highlight(code: string, path: string, firstLine = 1): Prom
 
 export async function loadProjectView(project: CollectionEntry<'projects'>): Promise<ProjectView> {
   const { repo, commit } = project.data;
+  if (!repo || !commit) return { files: [], overviewHtml: null, steps: [], reviewed: false };
 
   const files = await Promise.all(
     project.data.files.map(async ({ path, label }) => {

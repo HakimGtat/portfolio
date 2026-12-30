@@ -67,6 +67,10 @@ async function main() {
     files: { path: string }[];
   };
 
+  if (!fm.repo || !fm.commit || !fm.files?.length) {
+    throw new Error(`${slug} has no public code to explain (repo, commit and files are needed).`);
+  }
+
   const existing = await readFile(outPath, 'utf8').then(JSON.parse).catch(() => null);
   if (existing?.reviewed && !force) {
     throw new Error(`${outPath} is already reviewed. Pass --force to overwrite it.`);
