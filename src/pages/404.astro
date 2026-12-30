@@ -1,18 +1,43 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import AltLayout from '../alt/AltLayout.astro';
+import SiteHeader from '../alt/SiteHeader.astro';
 ---
 
-<BaseLayout title="Not found">
-  <section class="container nf">
-    <span class="eyebrow">Error 404</span>
-    <h1>Packet dropped.</h1>
-    <p>That page doesn't exist, or it moved. <a href="/">Head back home</a>.</p>
-  </section>
-</BaseLayout>
+<AltLayout title="Page not found">
+  <div class="lost" data-top-field>
+    <SiteHeader />
+    <main id="main" class="wrap">
+      <div>
+        <h1>This page got knocked&nbsp;over.</h1>
+        <p>The address may be mistyped, or the page has moved.</p>
+        <a class="btn btn-red" href="/">Go to the home page</a>
+      </div>
+      <img src="/clay/spill.webp" alt="" width="840" height="840" />
+    </main>
+  </div>
+</AltLayout>
 
 <style>
-  .nf {
-    padding: 18vh var(--gutter);
-    max-width: 640px;
+  .lost {
+    min-height: 100svh;
+    background: var(--ground);
+  }
+  main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    align-items: center;
+    gap: 24px 48px;
+    padding-block: 6vh;
+  }
+  h1 {
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+  }
+  p {
+    margin: 20px 0 28px;
+    font-size: 1.2rem;
+  }
+  img {
+    width: 100%;
+    height: auto;
   }
 </style>

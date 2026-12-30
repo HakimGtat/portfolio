@@ -1,37 +1,28 @@
-/* Warm, friendly alternate. Light ground with four flat colours used as rounded fields and
-   illustration; deep plum ink; soft shadows; Bricolage Grotesque display, Figtree text. */
+/* Version four: a table of clay models. Each project is a small object made by hand and photographed on
+   the same mint table, and the resume figures are rolled lengths of clay cut to scale. Three clays: tomato,
+   white and bottle green, plus a little pink. Young Serif for headings, Atkinson Hyperlegible for text. */
+@import '@fontsource/young-serif/400.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next/index.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
 
 :root {
-  --ground: #fffaf6;
-  --surface: #ffffff;
-  --tint: #fff1e6;
-  --ink: #2a2140;
-  --ink-2: #4e4566;
-  --ink-3: #6e6587;
-  --line: #eee3dc;
+  --ground: #b4dcc9;
+  --table: #9fcdb8;
+  --surface: #eaf6ef;
+  --tint: #cfe9dc;
+  --ink: #0f2a20;
+  --ink-2: #23463a;
+  --ink-3: #3f6054;
+  --line: #86b8a1;
+  --red: #d33a1e;
+  --red-hover: #b92e14;
+  --red-ink: #a32710;
+  --deep: #123a2c;
 
-  --tangerine: #ff7a45;
-  --tangerine-ink: #a8380a;
-  --sun: #ffc94a;
-  --teal: #19b3a1;
-  --teal-ink: #0b7a6d;
-  --grape: #7a5cf0;
-  --grape-ink: #5b3fd1;
-
-  --tangerine-soft: #ffe7dc;
-  --sun-soft: #fff3cf;
-  --teal-soft: #d8f5f1;
-  --grape-soft: #ece6ff;
-
-  --accent: var(--grape-ink);
-  --glow: rgba(255, 122, 69, 0.2);
-  --shadow-sm: 0 1px 2px rgba(42, 33, 64, 0.06), 0 2px 6px rgba(42, 33, 64, 0.05);
-  --shadow-md: 0 2px 4px rgba(42, 33, 64, 0.05), 0 12px 28px -8px rgba(42, 33, 64, 0.16);
-
-  --display: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif;
-  --sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Menlo, monospace;
-  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --display: 'Young Serif', Georgia, serif;
+  --sans: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Menlo, monospace;
+  --squash: cubic-bezier(0.3, 1.6, 0.5, 1);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Tokens the shared code explorer reads. */
@@ -40,69 +31,54 @@
   --ink-soft: var(--ink-2);
   --ink-faint: var(--ink-3);
   --rule: var(--line);
-  --purple: var(--grape-ink);
-  --purple-soft: var(--grape-soft);
-  --note-ink: var(--grape-ink);
-  --highlight: var(--sun-soft);
-  --highlight-edge: var(--tangerine);
+  --purple: var(--red-ink);
+  --purple-soft: var(--tint);
+  --note-ink: var(--red-ink);
+  --highlight: color-mix(in srgb, var(--red) 14%, var(--surface));
+  --highlight-edge: var(--red);
+  --teal: var(--ink-2);
+  --teal-soft: var(--tint);
   --code-bg: var(--surface);
-  --shadow: var(--shadow-md);
+  --shadow: none;
   --font-sans: var(--sans);
   --font-mono: var(--mono);
-  --font-hand: var(--display);
-  --radius: 16px;
+  --font-hand: var(--sans);
+  --radius: 14px;
+  --gutter: clamp(20px, 5vw, 80px);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --ground: #17142a;
-    --surface: #211d38;
-    --tint: #2a2546;
-    --ink: #f4f0ff;
-    --ink-2: #cdc6e4;
-    --ink-3: #a59dc0;
-    --line: #342e52;
-    --tangerine: #ff8a5c;
-    --tangerine-ink: #ffa47f;
-    --sun: #ffd166;
-    --teal: #2fd3bf;
-    --teal-ink: #5fe3d2;
-    --grape: #9b84ff;
-    --grape-ink: #b4a3ff;
-    --tangerine-soft: #3a2533;
-    --sun-soft: #3a3226;
-    --teal-soft: #1d3a3e;
-    --grape-soft: #2f2756;
-    --glow: rgba(155, 132, 255, 0.14);
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 14px 32px -10px rgba(0, 0, 0, 0.6);
+    --ground: #0f2119;
+    --table: #162d23;
+    --surface: #1b362b;
+    --tint: #234236;
+    --ink: #e9f6ef;
+    --ink-2: #bcd6c9;
+    --ink-3: #93b3a4;
+    --line: #35594a;
+    --red: #d8432a;
+    --red-hover: #e85a3d;
+    --red-ink: #ff9a83;
+    --deep: #0a1711;
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --ground: #17142a;
-  --surface: #211d38;
-  --tint: #2a2546;
-  --ink: #f4f0ff;
-  --ink-2: #cdc6e4;
-  --ink-3: #a59dc0;
-  --line: #342e52;
-  --tangerine: #ff8a5c;
-  --tangerine-ink: #ffa47f;
-  --sun: #ffd166;
-  --teal: #2fd3bf;
-  --teal-ink: #5fe3d2;
-  --grape: #9b84ff;
-  --grape-ink: #b4a3ff;
-  --tangerine-soft: #3a2533;
-  --sun-soft: #3a3226;
-  --teal-soft: #1d3a3e;
-  --grape-soft: #2f2756;
-  --glow: rgba(155, 132, 255, 0.14);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 14px 32px -10px rgba(0, 0, 0, 0.6);
+  --ground: #0f2119;
+  --table: #162d23;
+  --surface: #1b362b;
+  --tint: #234236;
+  --ink: #e9f6ef;
+  --ink-2: #bcd6c9;
+  --ink-3: #93b3a4;
+  --line: #35594a;
+  --red: #d8432a;
+  --red-hover: #e85a3d;
+  --red-ink: #ff9a83;
+  --deep: #0a1711;
   color-scheme: dark;
 }
 
@@ -126,12 +102,12 @@ body {
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: var(--sun);
-  color: #2a2140;
+  background: var(--red);
+  color: #fff;
 }
 
 h1,
@@ -139,9 +115,9 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--display);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
@@ -173,15 +149,15 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--grape);
+  outline: 3px solid var(--red-ink);
   outline-offset: 3px;
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 code {
   font-family: var(--mono);
   font-size: 0.85em;
-  background: var(--grape-soft);
+  background: var(--tint);
   padding: 0.1em 0.4em;
   border-radius: 6px;
 }
@@ -202,7 +178,7 @@ svg {
   background: var(--ink);
   color: var(--ground);
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 .icon {
@@ -211,111 +187,98 @@ svg {
   flex-shrink: 0;
 }
 
-/* ---------- Cursor spotlight (fine pointers only) ---------- */
-.spotlight {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(600px circle at var(--mx, 50%) var(--my, -20%), var(--glow), transparent 70%);
-}
-
-@media (pointer: coarse) {
-  .spotlight {
-    display: none;
-  }
-}
-
-/* ---------- Buttons with a little bounce ---------- */
+/* ---------- Buttons, pressed a little out of true like everything else on the table ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
-  padding: 0 20px;
+  min-height: 50px;
+  padding: 0 24px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 22px 26px 21px 27px / 26px 22px 27px 23px;
   font: inherit;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.35s var(--spring), box-shadow 0.25s var(--ease), background-color 0.2s;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
+  transition: transform 0.35s var(--squash), background-color 0.15s;
 }
 
 .btn:active {
-  transform: translateY(0) scale(0.96);
-  transition-duration: 0.08s;
+  transform: scale(1.05, 0.86);
+  transition-duration: 0.07s;
 }
 
+.btn-red,
 .btn-primary {
-  background: var(--ink);
-  color: var(--ground);
-  box-shadow: 0 6px 16px -6px var(--grape);
+  background: var(--red);
+  color: #fff;
 }
 
+.btn-red:hover,
 .btn-primary:hover {
-  box-shadow: 0 10px 22px -8px var(--grape);
+  background: var(--red-hover);
 }
 
-.btn-primary:active {
-  box-shadow: 0 2px 6px -2px var(--grape);
+.btn-line {
+  color: inherit;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.btn-line:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+/* Shared page width. */
+.wrap {
+  width: min(100% - 2 * var(--gutter), 1240px);
+  margin-inline: auto;
+}
+
+/* A real code excerpt with its note, used on the home page. */
+.excerpt pre.shiki {
+  margin: 0;
+  background: transparent !important;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.75;
+  tab-size: 2;
+}
+
+.excerpt pre.shiki code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.excerpt .line::before {
+  content: attr(data-line);
+  display: inline-block;
+  width: 2.6rem;
+  padding-right: 1rem;
+  text-align: right;
+  color: var(--ink-3);
 }
 
 .btn-soft {
   background: var(--surface);
   color: var(--ink);
-  box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--line);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .btn .icon {
-  transition: transform 0.35s var(--spring);
+  transition: transform 0.35s var(--squash);
 }
 
 .btn:hover .icon-nudge {
   transform: translateX(3px) rotate(-8deg);
 }
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.4;
-  background: var(--tint);
-  color: var(--ink-2);
-}
-
-.pill-teal {
-  background: var(--teal-soft);
-  color: var(--teal-ink);
-}
-
-.pill-grape {
-  background: var(--grape-soft);
-  color: var(--grape-ink);
-}
-
-.pill-tangerine {
-  background: var(--tangerine-soft);
-  color: var(--tangerine-ink);
-}
-
-.pill-sun {
-  background: var(--sun-soft);
-  color: var(--ink-2);
-}
-
 /* ---------- Glossary ---------- */
 .gloss {
-  text-decoration: underline dotted var(--grape);
+  text-decoration: underline dotted var(--red-ink);
   text-underline-offset: 3px;
   cursor: help;
   position: relative;
@@ -335,7 +298,7 @@ svg {
   font-size: 13px;
   font-weight: 400;
   line-height: 1.45;
-  border-radius: 10px;
+  border-radius: 12px;
   z-index: 50;
   pointer-events: none;
 }
@@ -361,24 +324,24 @@ svg {
 /* ---------- Shared explorer, in this system ---------- */
 .alt .explorer {
   border: 0;
-  border-radius: 20px;
-  box-shadow: var(--shadow-md), inset 0 0 0 1px var(--line);
+  border-radius: 18px;
   overflow: hidden;
 }
 
 .alt .explain-toggle {
+  border-radius: 12px;
   border: 0;
   background: var(--ink);
   color: var(--ground);
   font-family: var(--sans);
   font-size: 14px;
   font-weight: 600;
-  transition: transform 0.35s var(--spring);
+  transition: transform 0.35s var(--squash);
 }
 
 .alt .explain-toggle:hover,
 .alt .explorer.is-open .explain-toggle {
-  background: var(--grape-ink);
+  background: var(--red);
   color: #fff;
   transform: translateY(-1px);
 }
@@ -386,23 +349,23 @@ svg {
 .alt .file-tab {
   font-family: var(--mono);
   font-size: 12.5px;
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 .alt .file-tab[aria-selected='true'] {
-  color: var(--grape-ink);
-  background: var(--grape-soft);
+  color: var(--red-ink);
+  background: var(--tint);
 }
 
 .alt .panel-title {
+  text-transform: capitalize;
   font-size: 1.2rem;
   font-weight: 700;
-  text-transform: capitalize;
 }
 
 .alt .step-num {
   border-radius: 50%;
-  border-color: var(--grape);
+  border-color: var(--red-ink);
   font-family: var(--display);
   font-size: 13px;
 }
@@ -410,7 +373,7 @@ svg {
 .alt .note {
   border-left: 0;
   border-radius: 12px;
-  background: var(--grape-soft);
+  background: var(--tint);
   margin-left: 3rem;
 }
 

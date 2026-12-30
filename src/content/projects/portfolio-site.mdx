@@ -1,12 +1,12 @@
 ---
-title: This Portfolio
+title: This portfolio
 summary: The site you're on. A static portfolio whose "Explain this" walkthroughs are pinned to exact commits and checked at build time.
-order: 1
+order: 20
 repo: HakimGtat/portfolio
 # Code is read from this commit on GitHub. Bump it (and re-run npm run explain) to update.
 commit: 605b5e3b54a9630d168333d9f2a14068cb8e4a4d
-role: Solo. Design, front end, build pipeline and the explanation tooling.
-stack: [TypeScript, Astro, React, Shiki, Claude API, Cloudflare]
+role: Personal project covering the design, front end, build pipeline and explanation tooling.
+stack: [TypeScript, Astro, React, Shiki, Cloudflare]
 results:
   - Walkthrough line ranges verified on every build
 files:
@@ -16,8 +16,6 @@ files:
     label: project.ts
   - path: src/lib/validate.ts
     label: validate.ts
-  - path: scripts/explain.ts
-    label: explain.ts
 ---
 
 ## The problem
@@ -30,5 +28,5 @@ The catch is that code changes. If a note says "lines 40–60 do the prediction"
 
 - **Pinned source.** Each project names a specific commit. The site fetches the files at that commit when it builds, so what you see never drifts from what the notes describe.
 - **A build-time check.** Before a page is generated, every walkthrough step is checked against the real file. If a line range doesn't exist, or the notes were written for a different commit, the build fails instead of shipping something wrong.
-- **AI drafts, human review.** A small script sends the pinned code to Claude and gets back a draft walkthrough in a fixed format. I edit it, then mark it reviewed. Unreviewed drafts can't reach production.
+- **Nothing goes live unread.** Each walkthrough has to be marked as reviewed. If one isn't, the production build stops.
 - **A static site.** Pages are plain HTML. Only the code viewer loads JavaScript, and only when you scroll to it.

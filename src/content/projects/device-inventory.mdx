@@ -1,0 +1,33 @@
+---
+title: Device inventory
+summary: A web app that lists a team's computers and shows which ones need attention, and why.
+order: 11
+status: live
+repo: HakimGtat/device-inventory-app
+commit: 1ea40d89437679123c8b31e5943e49205b2c3d69
+role: Personal project. I'm learning how every part of it works, so I can explain what I build.
+stack: [Java, Angular, PowerShell, SQL, Spring Boot]
+results:
+  - Turns hardware, support dates and security checks into one list
+files:
+  - path: backend/src/main/java/inventory/DeviceRules.java
+  - path: backend/src/main/java/inventory/DeviceController.java
+  - path: collector/DeviceCollector.psm1
+  - path: frontend/src/app/device-list/device-list.ts
+demo:
+  type: image
+  src: /projects/device-inventory.png
+  caption: The device list. All of these computers are made up.
+---
+
+## The problem
+
+An IT team needs to know which computers are out of date, nearly full or failing security checks. That information usually sits on each PC, not in one place.
+
+## How it works
+
+- **A PowerShell script** reads one PC's hardware and Windows details and sends them to the app.
+- **A Java service** stores the report and applies the rules, such as "Windows updates have ended" or "no report for 30 days".
+- **An Angular page** lists every device with its problems, and lets you search and filter.
+
+It also imports results from the Windows baseline checker, so the two projects work together. The app runs on one computer only, because its pages have no login yet. The PowerShell script hasn't been run on a real Windows PC yet.
