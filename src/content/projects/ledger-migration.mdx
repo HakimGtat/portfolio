@@ -14,6 +14,18 @@ files:
   - path: java/src/main/java/ledger/LedgerBatch.java
   - path: java/src/main/java/ledger/ZonedDecimal.java
   - path: java/src/test/java/ledger/GoldenMasterTest.java
+demoUrl: /demos/ledger-migration/
+demoLabel: Compare the two printouts
+shots:
+  main:
+    src: /projects/ledger-migration/main.webp
+    caption: "The COBOL printout in blue and the Java one in red. Slide them together, and where they agree the ink turns black."
+  detail:
+    src: /projects/ledger-migration/detail.webp
+    caption: "What goes wrong if Java rounds with inexact decimals: one account comes out a cent short."
+  phone:
+    src: /projects/ledger-migration/phone.webp
+    caption: "The comparison on a phone."
 ---
 
 ## The problem

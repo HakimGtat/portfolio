@@ -11,12 +11,13 @@ Hakim Gtat's personal portfolio and project hub. Live at https://applai.kimo-g.w
 
 ## Layout
 
-- `src/pages/index.astro`, `src/pages/projects/[slug].astro`, `src/pages/404.astro`: the live design. Full-width colour fields, with the machine's production line under the headline. Components in `src/alt/` (`Machine.astro`, `SiteHeader.astro`, `CopyEmail.astro`, `AltLayout.astro`, `alt.css`, `Icon.astro`). Fonts are self-hosted through `@fontsource-variable`.
+- `src/pages/index.astro`, `src/pages/projects/[slug].astro`, `src/pages/404.astro`: the live design. Name and links stay fixed on the left while the machine, projects, about and career path scroll on the right. Components in `src/alt/` (`Machine.astro`, `CopyEmail.astro`, `AltLayout.astro`, `alt.css`, `Icon.astro`). Fonts are self-hosted through `@fontsource-variable`.
+- `src/clay/`: the clay parts. `models.ts` gives each project its model and field colour, `Shelf.astro` lists projects as models, `Showcase.astro` shows a project's own screens. Pictures are in `public/clay/`, made by `scripts/clay/render.py` (Blender's `bpy`) and `finish.py`. `strip-<n>.webp` is a before-and-after pair where the second strip is n times the first.
 - `src/pages/notebook/`: the original "engineering notebook" design, kept as a backup and marked noindex. Uses `src/layouts/BaseLayout.astro`, `src/components/`, `src/styles/global.css`. Don't delete it.
 - Branch `backup-notebook`: older layout with the notebook at `/` and the current design at `/alt`.
 - `src/content/projects/*.mdx`: one hand-written file per project (role, stack, results, key files, pinned `repo` + `commit`).
 - `src/content/explanations/*.json`: one walkthrough per project, same slug. `reviewed: false` blocks production builds.
-- `src/lib/`: `excerpt.ts` (code previews on the home page), `source.ts` (reads code from GitHub at a pinned commit), `validate.ts` (line-range checks), `project.ts` (loads and highlights), `notes.ts` (formats notes, `[[glossary]]` terms from `src/data/glossary.ts`).
+- `src/lib/`: `source.ts` (reads code from GitHub at a pinned commit), `validate.ts` (line-range checks), `project.ts` (loads and highlights), `notes.ts` (formats notes, `[[glossary]]` terms from `src/data/glossary.ts`).
 - `src/components/explorer/ProjectExplorer.tsx`: the shared "Explain this" code viewer (React island), styled per design via CSS variables.
 - `src/data/site.ts`: name, email, links, description, certifications. `public/resume.pdf` makes the resume links appear.
 
@@ -27,12 +28,13 @@ Hakim Gtat's personal portfolio and project hub. Live at https://applai.kimo-g.w
 - Never invent facts: results and numbers come only from Hakim's resume or what he says. Label demo data as sample data. `career-ops` is someone else's open-source project; never present it as his.
 - Walkthrough line ranges point at a pinned commit. When code shown in a walkthrough changes, bump the project's `commit`, update the explanation's `commit` and ranges (or re-run `npm run explain`), and have Hakim re-review.
 - Ask before every commit and before every push. Pushing to `main` deploys the live site.
-- Keep the warm direction for the live design (Bricolage Grotesque + Figtree, sun/plum/teal fields with tangerine and grape, real dark mode). Bounce easing and Geist are user-approved; their detector ignores are in `.impeccable/config.json`.
+- Keep the warm direction for the live design (Bricolage Grotesque + Figtree, soft tints with tangerine, teal, sun and grape, real dark mode, clay in the same colours). Bounce easing and Geist are user-approved; their detector ignores are in `.impeccable/config.json`.
+- Hakim's rule (2026-12-29): no project is shown as just a picture of code. Each has `shots` of the thing itself: `main` and `detail` at 1440x900, `phone` at 390x844, in `public/projects/<slug>/`, with made-up data only.
 - Design work uses the project skills in `.claude/skills/` (impeccable, design-taste-frontend, web-design-guidelines). Critique snapshots are in `.impeccable/critique/`.
 
 ## Demos
 
-`public/demos/<slug>/` holds a finished app served as it is. `care-planner` is the demo build with made-up people; the real app's repository stays private.
+`public/demos/<slug>/` holds a finished app served as it is. `care-planner` is the demo build with made-up people; the real app's repository stays private. `windows-baseline-checker` is a sample report for a made-up PC, and `ledger-migration` is the `showcase/` page from its own repository.
 
 ## Deploy
 
@@ -41,7 +43,7 @@ Cloudflare Workers Builds deploys `main` automatically. `wrangler.jsonc` uploads
 ## Adding a project
 
 1. Push the code to GitHub (public).
-2. Add `src/content/projects/<slug>.mdx` with `repo: HakimGtat/<repo>`, a full `commit` SHA, role, stack, results and 2–5 key files.
+2. Add `src/content/projects/<slug>.mdx` with `repo: HakimGtat/<repo>`, a full `commit` SHA, role, stack, results, 2–5 key files and `shots`. Give it a model and a colour in `src/clay/models.ts`.
 3. Set `status: live`. The home page picks it up by itself, in `order`.
 4. Optional: `npm run explain <slug>`, review and fix the draft, set `"reviewed": true`. Without a walkthrough the page still shows the write-up and the code.
 
