@@ -5,22 +5,26 @@ import { z } from 'astro/zod';
 // Hand-written project pages. Everything factual (role, results) lives here, never in AI drafts.
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/projects' }),
-  schema: z.object({
+  schema: z
+    .object({
     title: z.string(),
     summary: z.string().max(140),
     order: z.number().default(100),
     status: z.enum(['live', 'draft']).default('live'),
     // "owner/name" on GitHub, or "self" for this site's own repo.
-    repo: z.string(),
+    // Leave repo, commit and files out for a project that has a public demo but private code.
+    repo: z.string().optional(),
     // Pinned commit SHA. "working-tree" is allowed for repo: self until the first push.
-    commit: z.string(),
+    commit: z.string().optional(),
     role: z.string(),
     stack: z.array(z.string()).min(1),
     results: z.array(z.string()).default([]),
     files: z
       .array(z.object({ path: z.string(), label: z.string().optional() }))
-      .min(1)
-      .max(5),
+      .max(5)
+      .default([]),
+    // A running version visitors can use, such as /demos/<slug>/.
+    demoUrl: z.string().optional(),
     demo: z
       .object({
         type: z.enum(['video', 'youtube', 'image']),
@@ -29,7 +33,10 @@ const projects = defineCollection({
         caption: z.string().optional(),
       })
       .optional(),
-  }),
+    })
+    .refine((p) => Boolean(p.demoUrl) || Boolean(p.repo && p.commit && p.files.length), {
+      message: 'Give visitors something to open: a demoUrl, or repo + commit + files.',
+    }),
 });
 
 // AI-drafted, human-reviewed explanations. One JSON file per project, same slug.

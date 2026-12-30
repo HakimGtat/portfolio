@@ -14,8 +14,13 @@ import { site } from '../data/site';
 const live = (
   await getCollection('projects', (p) => import.meta.env.DEV || p.data.status === 'live')
 ).sort((a, b) => a.data.order - b.data.order);
-const [lead, ...others] = live;
-const excerpt = lead && (await loadExcerpt(lead));
+// The first project leads. The first other one with a reviewed walkthrough closes the section with a
+// piece of that walkthrough. The rest are cards.
+const [lead, ...rest] = live;
+const excerpts = await Promise.all(rest.map(async (p) => ({ p, excerpt: await loadExcerpt(p) })));
+const walk = excerpts.find((e) => e.excerpt);
+const others = rest.filter((p) => p !== walk?.p);
+const leadImage = lead?.data.demo?.type === 'image' ? lead.data.demo.src : null;
 const cards = await Promise.all(
   others.map(async (p) => {
     const image = p.data.demo?.type === 'image' ? p.data.demo.src : null;
@@ -113,26 +118,19 @@ const hasResume = existsSync(join(process.cwd(), 'public', site.resumePath));
         <section id="projects" class="projects" aria-labelledby="projects-title">
           <div class="wrap">
             <h2 id="projects-title" class="title">Projects you can open&nbsp;up</h2>
-            <p class="lede">Each one comes with its real code, explained in plain English.</p>
+            <p class="lede">Try the demo, or open a project to see its real code and how it works.</p>
 
-            <article class:list={['lead', { plain: !excerpt }]}>
+            <article class:list={['lead', { plain: !leadImage }]}>
               <div class="lead-text">
                 <h3>{lead.data.title}</h3>
                 <p>{lead.data.summary}</p>
                 <p class="stack">{lead.data.stack.join(', ')}</p>
-                <a class="btn btn-sun" href={`/projects/${lead.id}/`}>
-                  {excerpt ? 'Read the walkthrough' : 'See the project'}
-                </a>
+                <p class="lead-actions">
+                  {lead.data.demoUrl && <a class="btn btn-sun" href={lead.data.demoUrl}>Try the demo</a>}
+                  <a class="btn btn-line" href={`/projects/${lead.id}/`}>How it works</a>
+                </p>
               </div>
-              {excerpt && (
-                <figure class="excerpt">
-                  <div class="code" tabindex="0" role="region" aria-label={`Code from ${excerpt.file}`} set:html={excerpt.html} />
-                  <figcaption>
-                    <h4>{excerpt.title}</h4>
-                    <Fragment set:html={excerpt.noteHtml} />
-                  </figcaption>
-                </figure>
-              )}
+              {leadImage && <img src={leadImage} alt={lead.data.demo?.caption ?? ''} width="1600" height="1000" loading="lazy" />}
             </article>
 
             {cards.length > 0 && (
@@ -149,6 +147,26 @@ const hasResume = existsSync(join(process.cwd(), 'public', site.resumePath));
                   </li>
                 ))}
               </ul>
+            )}
+
+            {walk?.excerpt && (
+              <article class="lead walk">
+                <div class="lead-text">
+                  <h3>{walk.p.data.title}</h3>
+                  <p>{walk.p.data.summary}</p>
+                  <p class="stack">{walk.p.data.stack.join(', ')}</p>
+                  <p class="lead-actions">
+                    <a class="btn btn-sun" href={`/projects/${walk.p.id}/`}>Read the walkthrough</a>
+                  </p>
+                </div>
+                <figure class="excerpt">
+                  <div class="code" tabindex="0" role="region" aria-label={`Code from ${walk.excerpt.file}`} set:html={walk.excerpt.html} />
+                  <figcaption>
+                    <h4>{walk.excerpt.title}</h4>
+                    <Fragment set:html={walk.excerpt.noteHtml} />
+                  </figcaption>
+                </figure>
+              </article>
             )}
           </div>
         </section>
@@ -236,7 +254,7 @@ const hasResume = existsSync(join(process.cwd(), 'public', site.resumePath));
     color: var(--hero);
   }
   .btn-line {
-    color: var(--hero-ink);
+    color: inherit;
     box-shadow: inset 0 0 0 2px currentColor;
   }
 
@@ -370,8 +388,22 @@ const hasResume = existsSync(join(process.cwd(), 'public', site.resumePath));
     margin-top: 14px;
     font-size: 1.1rem;
   }
-  .btn-sun {
+  .lead > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+  }
+  .lead-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     margin-top: 26px;
+  }
+  .walk {
+    margin-top: clamp(72px, 9vw, 128px);
+  }
+  .btn-sun {
     background: var(--sun);
     color: #2a2140;
   }

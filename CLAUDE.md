@@ -1,6 +1,6 @@
 # Portfolio site
 
-Hakim Gtat's personal portfolio and project hub. Live at https://applai.gtata.workers.dev, repo https://github.com/HakimGtat/portfolio (public). Headline: "I automate the boring parts." Audience and voice rules live in `PRODUCT.md`; read it before changing copy.
+Hakim Gtat's personal portfolio and project hub. Live at https://applai.kimo-g.workers.dev, repo https://github.com/HakimGtat/portfolio (public). Headline: "I automate the boring parts." Audience and voice rules live in `PRODUCT.md`; read it before changing copy.
 
 ## Commands
 
@@ -22,13 +22,17 @@ Hakim Gtat's personal portfolio and project hub. Live at https://applai.gtata.wo
 
 ## Rules
 
-- List only projects a visitor can open: the code must be public on GitHub. Until then keep `status: draft`, which leaves the project out of production builds.
+- List only projects a visitor can open: the code is public on GitHub, or there's a `demoUrl` that works without it. Until then keep `status: draft`, which leaves the project out of production builds.
 - Say plainly when Claude wrote the first version of a project.
 - Never invent facts: results and numbers come only from Hakim's resume or what he says. Label demo data as sample data. `career-ops` is someone else's open-source project; never present it as his.
 - Walkthrough line ranges point at a pinned commit. When code shown in a walkthrough changes, bump the project's `commit`, update the explanation's `commit` and ranges (or re-run `npm run explain`), and have Hakim re-review.
 - Ask before every commit and before every push. Pushing to `main` deploys the live site.
 - Keep the warm direction for the live design (Bricolage Grotesque + Figtree, sun/plum/teal fields with tangerine and grape, real dark mode). Bounce easing and Geist are user-approved; their detector ignores are in `.impeccable/config.json`.
 - Design work uses the project skills in `.claude/skills/` (impeccable, design-taste-frontend, web-design-guidelines). Critique snapshots are in `.impeccable/critique/`.
+
+## Demos
+
+`public/demos/<slug>/` holds a finished app served as it is. `care-planner` is the demo build with made-up people; the real app's repository stays private.
 
 ## Deploy
 
@@ -43,5 +47,5 @@ Cloudflare Workers Builds deploys `main` automatically. `wrangler.jsonc` uploads
 
 ## Still open
 
-- Custom domain: `site` in `astro.config.mjs` is a placeholder (`abdelhakimgtat.dev`).
+- Custom domain: none yet. `site` in `astro.config.mjs` is the workers.dev address; change it there if the address changes.
 - Taken off the site because their code isn't public: Markov prefetcher, LiDAR scanner, network servers, Breezy, image decompressor. Their text is in git history (`d7f28cb`, `src/pages/index.astro`). ApplAi is on the resume; Hakim said not to list it yet.

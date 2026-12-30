@@ -56,6 +56,7 @@ export async function highlight(code: string, path: string, firstLine = 1): Prom
 
 export async function loadProjectView(project: CollectionEntry<'projects'>): Promise<ProjectView> {
   const { repo, commit } = project.data;
+  if (!repo || !commit) return { files: [], overviewHtml: null, steps: [], reviewed: false };
 
   const files = await Promise.all(
     project.data.files.map(async ({ path, label }) => {
