@@ -1,5 +1,6 @@
 # Old addresses of files that were replaced under a new name.
-/resume.pdf /Hakim-Gtat-resume-2026-12-30.pdf 302
+/resume.pdf /Hakim-Gtat-resume-2026-12-31.pdf 302
+/Hakim-Gtat-resume-2026-12-30.pdf /Hakim-Gtat-resume-2026-12-31.pdf 302
 /demos/ledger-migration/* /demos/cobol-java-split/ 302
 /demos/cobol-to-java/* /demos/cobol-java-split/ 302
 /demos/windows-baseline-checker/* /demos/windows-baseline-report/ 302
